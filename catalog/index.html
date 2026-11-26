@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קטלוג הארכיון · שדות וסוגי פריטים</title>
+<style>
+  :root { --bg:#1a1410; --fg:#f4ebe0; --muted:#c9b8a4; --card:#2a211b; --acc:#e8c27a; --line:#3d322a; }
+  * { box-sizing:border-box }
+  body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
+  main { max-width:800px; margin:0 auto; padding:20px 16px 64px; }
+  a { color:var(--acc) }
+  h1 { font-size:1.6rem; margin:8px 0 4px }
+  .sub { color:var(--muted); margin-bottom:20px }
+  .banner { background:#4a2a12; border:1px solid #c47a3a; border-radius:12px; padding:12px 14px; margin:16px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:14px 0; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem }
+  th,td { text-align:right; border-bottom:1px solid var(--line); padding:8px 6px; vertical-align:top }
+  th { color:var(--muted); font-weight:600 }
+  code { font-size:.85em }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px }
+  .tag { background:#3d322a; border-radius:999px; padding:2px 10px; font-size:.8rem }
+  .tag.dim { opacity:.8 }
+  .tag.warn { background:#5a3a14; color:#f3d39a }
+  dl { display:grid; grid-template-columns:7rem 1fr; gap:6px 10px; margin:10px 0 0 }
+  dt { color:var(--muted) }
+  dd { margin:0 }
+  .back { display:inline-block; margin-bottom:8px }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← חזרה לתפריט</a>
+  <h1>מודל הקטלוג של ארכיון הר ברכה</h1>
+  <p class="sub">זה מה שהמערכת יודעת לתאר היום. כל הפריטים למטה הם דוגמאות בדויות בלבד — עדיין אין פריטים אמיתיים מאושרים בארכיון.</p>
+  <div class="banner"><b>שאלה אליך:</b> האם השדות וסוגי הפריטים האלה מכסים את מה שאתה מצפה לו בארכיון הר ברכה? אפשר גם להגיד מה חסר (למשל סרטון, מכתב, הקלטה, תוכנית בנייה).</div>
+
+  <div class="card">
+    <h2>סוגי פריטים שמופיעים במודל</h2>
+    <p>תצלום, מסמך, עדות, מפה. אפשר להרחיב (סרטון, הקלטה, מכתב וכו') בלי לשבור את הצינור.</p>
+  </div>
+
+  <div class="card">
+    <h2>השדות</h2>
+    <table>
+      <tr><th>שדה</th><th>בעברית</th><th>למה זה קיים</th></tr>
+      <tr><td><code>id</code></td><td>מזהה</td><td>מזהה ייחודי לפריט, למשל HB-…</td></tr>
+<tr><td><code>type</code></td><td>סוג פריט</td><td>photo, document, testimony, map (ועוד סוגים אפשר להוסיף)</td></tr>
+<tr><td><code>title_he</code></td><td>כותרת בעברית</td><td>שם הפריט שמוצג באתר ובקטלוג</td></tr>
+<tr><td><code>description_he</code></td><td>תיאור בעברית</td><td>מה רואים או שומעים בפריט</td></tr>
+<tr><td><code>date</code></td><td>תאריך</td><td>מתי זה קרה, כולל דיוק (שנה / חודש / יום / טווח)</td></tr>
+<tr><td><code>rights</code></td><td>זכויות</td><td>owned / licensed / public_domain / permission_granted / unknown — בלי זכויות ברורות אין פרסום</td></tr>
+<tr><td><code>sensitivity</code></td><td>רגישות</td><td>public / community / private / restricted / security — פרטי, מוגבל וביטחוני לא עולים לאתר</td></tr>
+<tr><td><code>people</code></td><td>אנשים</td><td>מי מופיע בפריט, כולל הסכמה אם מדובר באדם חי</td></tr>
+<tr><td><code>places</code></td><td>מקומות</td><td>איפה זה התרחש</td></tr>
+<tr><td><code>claims</code></td><td>טענות</td><td>עובדה / עדות / הערכה / פרשנות / מחלוקת — לכל טענה חייב להיות מקור</td></tr>
+<tr><td><code>publish_status</code></td><td>סטטוס פרסום</td><td>draft / ready_for_review / (פרסום רק אחרי אישור שלך ושער הבטיחות)</td></tr>
+<tr><td><code>sources</code></td><td>מקורות</td><td>ציטוט ומקור לכל טענה עובדתית</td></tr>
+    </table>
+  </div>
+
+  <h2>פריטי הדגמה (בדויים)</h2>
+  <p class="sub">קטלוג הדגמה בלבד. כל הפריטים, הטענות והמקורות בדויים ואינם מתארים את הר ברכה במציאות.</p>
+  
+    <article class="card">
+      <div class="tags">
+        <span class="tag">תצלום</span>
+        <span class="tag dim">טיוטה</span>
+        <span class="tag warn">הדגמה בדויה</span>
+      </div>
+      <h3>פריט הדגמה: תצלום של מבנה ציבור (בדוי)</h3>
+      <p>תצלום לדוגמה שנועד להדגים את שדות הקטלוג.</p>
+      <dl>
+        <dt>מזהה</dt><dd><code>HB-DEMO-0001</code></dd>
+        <dt>תאריך</dt><dd>{&quot;value&quot;: &quot;199X&quot;, &quot;precision&quot;: &quot;decade&quot;, &quot;basis&quot;: &quot;estimate&quot;}</dd>
+        <dt>זכויות</dt><dd>{&quot;status&quot;: &quot;unknown&quot;, &quot;holder&quot;: null}</dd>
+        <dt>רגישות</dt><dd>community</dd>
+        <dt>אנשים</dt><dd>—</dd>
+        <dt>מקומות</dt><dd>מקום הדגמה א</dd>
+        <dt>טענות</dt><dd>· estimate: [טענת הדגמה] התצלום צולם בעשור המוקדם של היישוב.</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="tags">
+        <span class="tag">מסמך</span>
+        <span class="tag dim">מוכן לבדיקה</span>
+        <span class="tag warn">הדגמה בדויה</span>
+      </div>
+      <h3>פריט הדגמה: פרוטוקול ישיבה (בדוי)</h3>
+      <p>מסמך לדוגמה עם טענה עובדתית ומקור.</p>
+      <dl>
+        <dt>מזהה</dt><dd><code>HB-DEMO-0002</code></dd>
+        <dt>תאריך</dt><dd>{&quot;value&quot;: &quot;199X-0X&quot;, &quot;precision&quot;: &quot;month&quot;, &quot;basis&quot;: &quot;source&quot;}</dd>
+        <dt>זכויות</dt><dd>{&quot;status&quot;: &quot;permission_granted&quot;, &quot;holder&quot;: &quot;גורם הדגמה&quot;}</dd>
+        <dt>רגישות</dt><dd>public</dd>
+        <dt>אנשים</dt><dd>—</dd>
+        <dt>מקומות</dt><dd>—</dd>
+        <dt>טענות</dt><dd>· fact: [טענת הדגמה] בישיבה הוחלט על הקמת מבנה ציבור.<br>· interpretation: [טענת הדגמה] ההחלטה נבעה מגידול באוכלוסייה.</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="tags">
+        <span class="tag">עדות</span>
+        <span class="tag dim">טיוטה</span>
+        <span class="tag warn">הדגמה בדויה</span>
+      </div>
+      <h3>פריט הדגמה: עדות בעל־פה של תושב (בדוי)</h3>
+      <p>עדות לדוגמה של אדם חי ללא הסכמה מתועדת, ולכן היא מסווגת פרטית.</p>
+      <dl>
+        <dt>מזהה</dt><dd><code>HB-DEMO-0003</code></dd>
+        <dt>תאריך</dt><dd>{&quot;value&quot;: &quot;unknown&quot;, &quot;precision&quot;: &quot;unknown&quot;, &quot;basis&quot;: &quot;estimate&quot;}</dd>
+        <dt>זכויות</dt><dd>{&quot;status&quot;: &quot;unknown&quot;, &quot;holder&quot;: null}</dd>
+        <dt>רגישות</dt><dd>private</dd>
+        <dt>אנשים</dt><dd>תושב הדגמה</dd>
+        <dt>מקומות</dt><dd>מקום הדגמה ב</dd>
+        <dt>טענות</dt><dd>· testimony: [טענת הדגמה] לפי העדות, המשפחות הראשונות הגיעו בחורף.<br>· dispute: [טענת הדגמה] קיימת מחלוקת לגבי עונת ההגעה.</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="tags">
+        <span class="tag">מפה</span>
+        <span class="tag dim">טיוטה</span>
+        <span class="tag warn">הדגמה בדויה</span>
+      </div>
+      <h3>פריט הדגמה: מפה עם מידע רגיש (בדוי)</h3>
+      <p>פריט לדוגמה שמסומן רגיש ביטחונית ולכן נשאר טיוטה פנימית.</p>
+      <dl>
+        <dt>מזהה</dt><dd><code>HB-DEMO-0004</code></dd>
+        <dt>תאריך</dt><dd>{&quot;value&quot;: &quot;unknown&quot;, &quot;precision&quot;: &quot;unknown&quot;, &quot;basis&quot;: &quot;estimate&quot;}</dd>
+        <dt>זכויות</dt><dd>{&quot;status&quot;: &quot;unknown&quot;, &quot;holder&quot;: null}</dd>
+        <dt>רגישות</dt><dd>security</dd>
+        <dt>אנשים</dt><dd>—</dd>
+        <dt>מקומות</dt><dd>—</dd>
+        <dt>טענות</dt><dd>—</dd>
+      </dl>
+    </article>
+
+  <div class="card">
+    <h2>מקורות ההדגמה</h2>
+    <ul><li><b>SRC-DEMO-01</b> — הערכת מקטלג (הדגמה)</li><li><b>SRC-DEMO-02</b> — מסמך הדגמה, ארכיון הדגמה</li><li><b>SRC-DEMO-03</b> — ראיון הדגמה</li></ul>
+  </div>
+</main>
+</body>
+</html>
