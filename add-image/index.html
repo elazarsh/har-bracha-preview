@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הוספת תמונה לארכיון: מוק אינטראקטיבי</title>
+<style>
+:root{--bg:#14121f;--card:#1f1c33;--ink:#f1ead9;--mute:#b7b0c8;--acc:#e8b86a;--line:#3a3658;--ok:#7bd88f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,"Segoe UI",Arial,sans-serif}
+.app{max-width:640px;margin:auto;padding:14px 14px 90px}
+h1{font-size:1.4rem;margin:.3em 0}.note{background:#3a2d12;border:1px solid var(--acc);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.steps{display:flex;gap:6px;margin:14px 0;padding:0;list-style:none}
+.steps li{flex:1;text-align:center;font-size:.8rem;color:var(--mute);border-bottom:4px solid var(--line);padding-bottom:6px}
+.steps li.on{color:var(--acc);border-color:var(--acc)}.steps li.done{color:var(--ok);border-color:var(--ok)}
+section{display:none}section.on{display:block}
+.drop{border:2px dashed var(--acc);border-radius:16px;padding:28px 12px;text-align:center;background:var(--card)}
+.drop.over{background:#2c2749}
+.btn{display:inline-block;background:var(--acc);color:#1b1608;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;min-height:48px;cursor:pointer;margin:6px 4px}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input[type=text],textarea,select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{margin:0;font-weight:400;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.pick input:checked+span{color:var(--acc);font-weight:700}
+.thumb{width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#000;margin-top:12px}
+.why{color:var(--mute);font-size:.9rem}
+.hall{position:relative;aspect-ratio:9/12;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#1b1a38,#5a3b2a 70%,#c78a4a);perspective:700px;display:grid;place-items:center}
+.hall .frame{width:62%;transform:rotateY(-12deg) translateZ(40px);border:8px solid #3b2a1a;box-shadow:0 20px 40px #000a;background:#000}
+.hall .frame img{display:block;width:100%;filter:sepia(var(--sepia,.5))}
+.hall .cap{position:absolute;inset-inline:0;bottom:0;background:linear-gradient(transparent,#000c);padding:18px 12px 12px;font-size:.95rem}
+.hall .era{position:absolute;top:10px;inset-inline-start:12px;color:var(--acc);font-size:.9rem}
+.bar{position:fixed;inset-inline:0;bottom:0;background:#0d0b17;border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;justify-content:space-between;max-width:none}
+.bar .in{display:flex;gap:8px;width:100%;max-width:640px;margin:auto;justify-content:space-between}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.check input{width:24px;height:24px;margin-top:4px}
+.done-box{text-align:center;padding:24px;background:var(--card);border-radius:16px;border:1px solid var(--ok)}
+@media (prefers-reduced-motion: no-preference){section.on{animation:in .25s ease}}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>הוספת תמונה לארכיון</h1>
+<p class="note">מוק להדגמה בלבד. שום דבר לא נשלח ולא נשמר: התמונה נשארת בדפדפן שלך ונעלמת ברענון. אין כאן תוכן היסטורי אמיתי.</p>
+<ol class="steps" id="steps" aria-label="שלבים"><li>תמונה</li><li>זמן</li><li>כיתוב</li><li>תצוגה</li><li>אישור</li></ol>
+
+<section id="s0" class="on" aria-labelledby="h0">
+  <h2 id="h0">1. בחרו או צלמו</h2>
+  <div class="drop" id="drop">
+    <p>גררו לכאן תמונה, או:</p>
+    <label class="btn" for="file">בחירה מהגלריה</label>
+    <label class="btn alt" for="cam">צילום עכשיו</label>
+    <input id="file" type="file" accept="image/*" hidden>
+    <input id="cam" type="file" accept="image/*" capture="environment" hidden>
+    <p class="why">אפשר גם לגרור כמה תמונות. במוק מטפלים בתמונה אחת.</p>
+  </div>
+  <img id="thumb" class="thumb" alt="התמונה שנבחרה" hidden>
+</section>
+
+<section id="s1" aria-labelledby="h1">
+  <h2 id="h1">2. מאיזה זמן?</h2>
+  <p class="why" id="guess"></p>
+  <div class="pick" id="eras" role="radiogroup" aria-label="זמן"></div>
+  <label for="year">שנה, אם ידועה (לא חובה)</label>
+  <input type="text" id="year" inputmode="numeric" placeholder="למשל 1993" maxlength="4">
+  <p class="why" id="boundary" role="status"></p>
+</section>
+
+<section id="s2" aria-labelledby="h2">
+  <h2 id="h2">3. כיתוב ומקור</h2>
+  <label for="cap">מה רואים בתמונה? (משפט אחד)</label>
+  <textarea id="cap" rows="2" placeholder="למשל: ילדים ליד הכניסה ליישוב"></textarea>
+  <label for="src">מקור: מי צילם או מאיפה התמונה?</label>
+  <input type="text" id="src" placeholder="למשל: אלבום משפחתי, צילם: ...">
+  <label>זכויות</label>
+  <div class="pick" id="rights">
+    <label><input type="radio" name="r" value="owned"><span>שלי</span></label>
+    <label><input type="radio" name="r" value="permission"><span>קיבלתי רשות</span></label>
+    <label><input type="radio" name="r" value="public"><span>נחלת הכלל</span></label>
+    <label><input type="radio" name="r" value="unknown" checked><span>לא ידוע</span></label>
+  </div>
+  <label>יש בתמונה אנשים?</label>
+  <div class="pick">
+    <label><input type="radio" name="p" value="none" checked><span>לא</span></label>
+    <label><input type="radio" name="p" value="consent"><span>כן, יש הסכמה</span></label>
+    <label><input type="radio" name="p" value="noconsent"><span>כן, אין הסכמה</span></label>
+  </div>
+  <p class="why" id="peoplewarn" role="status"></p>
+</section>
+
+<section id="s3" aria-labelledby="h3">
+  <h2 id="h3">4. ככה זה ייראה באולם</h2>
+  <div class="hall" id="hall"><div class="era" id="hera"></div><div class="frame"><img id="himg" alt=""></div><div class="cap" id="hcap"></div></div>
+  <p class="why">התצוגה כאן היא קירוב של אולם הזמן. הגוון מתאים לזמן שבחרתם.</p>
+</section>
+
+<section id="s4" aria-labelledby="h4">
+  <h2 id="h4">5. אישור</h2>
+  <ul id="summary"></ul>
+  <div id="gate"></div>
+  <div class="check"><input type="checkbox" id="ok"><label for="ok" style="margin:0;font-weight:400">אני מאשר/ת שהתמונה יכולה להופיע באתר הציבורי</label></div>
+  <div id="result"></div>
+</section>
+</div>
+
+<div class="bar"><div class="in">
+  <button class="btn alt" id="back" disabled>חזרה</button>
+  <button class="btn" id="next" disabled>המשך</button>
+</div></div>
+
+<script>
+// זמנים מהמסגרת של הארכיון (archive/chapters.yaml). הנתונים כאן להדגמה בלבד.
+const ERAS = [
+ {id:'c1',label:'רקע',years:[0,1982],g:1},{id:'c2',label:'1982–1987',years:[1982,1987],g:.85},{id:'c3',label:'1988–1993',years:[1988,1993],g:.7},
+ {id:'c4',label:'1993–2001',years:[1993,2001],g:.55},{id:'c5',label:'הבראה',years:null,g:.4},{id:'c6',label:'2001 ואילך',years:[2001,2100],g:.2},{id:'c7',label:'היום',years:[2026,2026],g:0}];
+const $ = id => document.getElementById(id);
+let step = 0, url = null, fileName = '', chosen = null;
+const nextOk = [() => !!url, () => !!chosen, () => $('cap').value.trim().length > 2 && $('src').value.trim().length > 1, () => true, () => $('ok').checked];
+
+function guess(name, year){
+  const y = +year || +(name.match(/(19[7-9]\d|20[0-2]\d)/)||[])[1] || null;
+  if (!y) return {y:null, eras:[]};
+  return {y, eras: ERAS.filter(e => e.years && y >= e.years[0] && y <= e.years[1]).map(e => e.id)};
+}
+function renderEras(sug){
+  $('eras').innerHTML = ERAS.map(e => `<label><input type="radio" name="era" value="${e.id}" ${chosen===e.id?'checked':''}><span>${e.label}${sug.includes(e.id)?' ★':''}</span></label>`).join('');
+  $('eras').onchange = ev => { chosen = ev.target.value; sync(); };
+}
+function updateGuess(){
+  const g = guess(fileName, $('year').value);
+  $('guess').textContent = g.eras.length ? `ההצעה האוטומטית לפי ${$('year').value ? 'השנה שהזנתם' : 'שם הקובץ'} (${g.y}): ${g.eras.map(i => ERAS.find(e => e.id===i).label).join(' או ')}. ההחלטה שלכם.`
+    : 'לא הצלחנו להבין זמן מהקובץ. בחרו ידנית. מומלץ להוסיף שנה.';
+  $('boundary').textContent = g.eras.length > 1 ? 'השנה הזו נמצאת בגבול בין שני זמנים. שני הזמנים מסומנים בכוכבית, ואתם בוחרים.' : '';
+  renderEras(g.eras);
+}
+function load(f){
+  if (!f || !f.type.startsWith('image/')) return;
+  if (url) URL.revokeObjectURL(url);
+  url = URL.createObjectURL(f); fileName = f.name; chosen = null;
+  $('thumb').src = url; $('thumb').hidden = false; updateGuess(); sync();
+}
+function show(n){
+  step = n;
+  document.querySelectorAll('section').forEach((s,i) => s.classList.toggle('on', i===n));
+  document.querySelectorAll('#steps li').forEach((li,i) => li.className = i<n?'done':i===n?'on':'');
+  if (n===3) hall(); if (n===4) summary();
+  $('back').disabled = n===0; $('next').textContent = n===4 ? 'שליחה לאישור' : 'המשך'; sync();
+}
+function sync(){
+  let ok = nextOk[step](); if (step===4 && blocked().length) ok = ok && false;
+  $('next').disabled = !ok;
+  $('peoplewarn').textContent = document.querySelector('[name=p]:checked').value==='noconsent' ? 'בלי הסכמה של אנשים חיים התמונה תישאר טיוטה ולא תעלה לאתר.' : '';
+}
+function blocked(){
+  const w = [], r = document.querySelector('[name=r]:checked').value, p = document.querySelector('[name=p]:checked').value;
+  if (r==='unknown') w.push('הזכויות לא ידועות: התמונה תישמר כטיוטה עד שיובהר.');
+  if (p==='noconsent') w.push('יש אנשים חיים בלי הסכמה: לא תפורסם.');
+  return w;
+}
+function hall(){
+  const e = ERAS.find(x => x.id===chosen);
+  $('himg').src = url; $('hall').style.setProperty('--sepia', e.g); $('hera').textContent = e.label; $('hcap').textContent = $('cap').value + ' · מקור: ' + $('src').value;
+}
+function summary(){
+  const e = ERAS.find(x => x.id===chosen);
+  $('summary').innerHTML = `<li>זמן: ${e.label}</li><li>כיתוב: ${$('cap').value.replace(/</g,'&lt;')}</li><li>מקור: ${$('src').value.replace(/</g,'&lt;')}</li>`;
+  $('gate').innerHTML = blocked().map(w => `<p class="note">${w}</p>`).join('') || '<p class="why">הכל מלא. התמונה מוכנה לאישור.</p>';
+}
+$('file').onchange = e => load(e.target.files[0]); $('cam').onchange = e => load(e.target.files[0]);
+['dragover','dragenter'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave','drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', e => load(e.dataTransfer.files[0]));
+$('year').oninput = updateGuess; $('cap').oninput = $('src').oninput = $('ok').onchange = sync;
+document.querySelectorAll('[name=r],[name=p]').forEach(i => i.onchange = sync);
+$('back').onclick = () => show(step-1);
+$('next').onclick = () => {
+  if (step < 4) return show(step+1);
+  const w = blocked();
+  $('result').innerHTML = `<div class="done-box"><h3>${w.length ? 'נשמר כטיוטה' : 'נשלח לאישור'}</h3><p>${w.length ? w.join(' ') : 'התמונה תעלה לאתר אחרי שתאשרו אותה בגיליון הניהול.'}</p><p class="why">זה מוק: שום דבר לא נשלח בפועל.</p></div>`;
+  $('next').disabled = true;
+};
+renderEras([]); show(0);
+</script>
+</body>
+</html>

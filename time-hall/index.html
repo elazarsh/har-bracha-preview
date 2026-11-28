@@ -37,14 +37,26 @@
   .letterbox::before,.letterbox::after{content:"";position:fixed;inset-inline:0;height:5vh;background:#000;z-index:20}
   .letterbox::before{top:0}.letterbox::after{bottom:0}
 
-  .title{position:absolute;inset-inline:0;top:16vh;text-align:center;padding:0 20px;z-index:5}
+  /* ---- D-12: עומק תלת־ממדי. מצלמה עם פרספקטיבה, שכבות ב-Z שונה, חלקיקים בעומק, נטייה בעכבר ובג'ירו.
+     מונפשים רק transform ו-opacity. בלי ספריות ובלי build. ---- */
+  #stage{perspective:900px;perspective-origin:50% 55%;overflow:hidden}
+  .world{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+  .layer{position:absolute;inset:0;will-change:transform}
+  .layer.land{top:auto;bottom:0;height:64%}
+  .far{opacity:.55;height:64%;top:auto;bottom:22%}
+  .near{pointer-events:none;position:absolute;inset-inline:-8%;bottom:-4%;width:116%;height:30%;will-change:transform}
+  #depth{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+  .title{position:absolute;inset-inline:0;top:16vh;text-align:center;padding:0 20px;z-index:5;transform-style:preserve-3d}
+  .title h2{transform:translateZ(60px)}.title .era{transform:translateZ(30px)}.title .year{transform:translateZ(20px)}
+  .title.dolly h2,.title.dolly .era,.title.dolly .year{animation:dolly 1.4s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes dolly{0%{opacity:0;transform:translateZ(-420px)}100%{opacity:1;transform:translateZ(60px)}}
   .era{font-size:.95rem;letter-spacing:.2em;color:var(--gold);opacity:.9}
   .title h2{font-size:clamp(2rem,8vw,4.6rem);font-weight:800;line-height:1.05;margin-top:.4rem;text-shadow:0 4px 30px rgba(0,0,0,.65)}
   .year{display:block;margin-top:.5rem;font-size:clamp(1.1rem,4vw,1.6rem);font-variant-numeric:tabular-nums;direction:ltr;color:var(--dim)}
 
   .frame{position:absolute;z-index:6;inset-inline-end:6vw;bottom:30vh;width:min(44vw,300px);aspect-ratio:4/3;border:8px solid #efe6d4;border-bottom-width:30px;
     background:repeating-linear-gradient(45deg,#3b3022 0 12px,#433626 12px 24px);display:grid;place-items:center;text-align:center;
-    font-size:.8rem;color:#eadcc0;box-shadow:0 24px 60px rgba(0,0,0,.6);transform:rotate(-3deg)}
+    font-size:.8rem;color:#eadcc0;box-shadow:0 24px 60px rgba(0,0,0,.6);transform:rotate(-3deg) translateZ(40px)}
   .frame span{background:rgba(0,0,0,.45);padding:.4rem .6rem;border-radius:6px;line-height:1.45;overflow:hidden}
   .frame span:has(img,video){padding:0;width:100%;height:100%;border-radius:0}
 
@@ -78,77 +90,33 @@
     *,*::before,*::after{animation:none!important;transition:none!important}
     ::view-transition-old(stage),::view-transition-new(stage){animation:none!important}
     .grain{display:none}
+    .title h2,.title .era,.title .year{transform:none}
   }
 </style>
 </head>
 <body class="letterbox">
 <div class="badge">אב־טיפוס · אין כאן תוכן היסטורי אמיתי</div>
+<div class="badge credit" style="top:auto;bottom:calc(5vh + 4px);inset-inline-start:auto;inset-inline-end:12px;z-index:25">צוות בניית האתר: אלעד חרלפ</div>
 
 <!-- Timeline content is DATA, separate from the experience. Every chapter is a placeholder until filled from sourced research. -->
 <script type="application/json" id="timeline">
 {
- "chapters": [
-  {
-   "id": "c1",
-   "label": "פרק 1",
-   "title": "[שם התקופה הראשונה]",
-   "year": "????",
-   "grade": 1.0,
-   "houses": 0,
-   "narration": "[קריינות פרק 1 — תיכתב מהמחקר, עם מקור לכל טענה]",
-   "frame": "מסגרת לתמונה ארכיונית",
-   "is_placeholder": true,
-   "media": []
-  },
-  {
-   "id": "c2",
-   "label": "פרק 2",
-   "title": "[שם התקופה השנייה]",
-   "year": "????",
-   "grade": 0.8,
-   "houses": 3,
-   "narration": "[קריינות פרק 2]",
-   "frame": "מסגרת לעדות מצולמת",
-   "is_placeholder": true,
-   "media": []
-  },
-  {
-   "id": "c3",
-   "label": "פרק 3",
-   "title": "[שם התקופה השלישית]",
-   "year": "????",
-   "grade": 0.55,
-   "houses": 7,
-   "narration": "[קריינות פרק 3]",
-   "frame": "מסגרת למסמך",
-   "is_placeholder": true,
-   "media": []
-  },
-  {
-   "id": "c4",
-   "label": "פרק 4",
-   "title": "[שם התקופה הרביעית]",
-   "year": "????",
-   "grade": 0.3,
-   "houses": 12,
-   "narration": "[קריינות פרק 4]",
-   "frame": "מסגרת לאז / היום",
-   "is_placeholder": true,
-   "media": []
-  },
-  {
-   "id": "c5",
-   "label": "היום",
-   "title": "הר ברכה היום",
-   "year": "2026",
-   "grade": 0,
-   "houses": 18,
-   "narration": "[קריינות סיום]",
-   "frame": "מסגרת לווידאו עכשווי",
-   "is_placeholder": true,
-   "media": []
-  }
- ]
+  "chapters": [
+    {"id": "c1", "label": "רקע", "title": "[שם הזמן הראשון]", "year": "????", "grade": 1.0, "houses": 0,
+     "narration": "[קריינות הזמן הראשון: תיכתב מהמחקר, עם מקור לכל טענה]", "frame": "מסגרת לתמונה ארכיונית", "is_placeholder": true},
+    {"id": "c2", "label": "זמן 2", "title": "[שם הזמן השני]", "year": "????", "grade": 0.85, "houses": 2,
+     "narration": "[קריינות הזמן השני: עדות של תושב תסומן 'עדות', לא 'עובדה']", "frame": "מסגרת לעדות מצולמת", "is_placeholder": true},
+    {"id": "c3", "label": "זמן 3", "title": "[שם הזמן השלישי]", "year": "????", "grade": 0.7, "houses": 5,
+     "narration": "[קריינות הזמן השלישי: מסמך מקורי יוצג לצד הקריינות]", "frame": "מסגרת למסמך", "is_placeholder": true},
+    {"id": "c4", "label": "זמן 4", "title": "[שם הזמן הרביעי]", "year": "????", "grade": 0.55, "houses": 8,
+     "narration": "[קריינות הזמן הרביעי: השוואת אז והיום של מבנה]", "frame": "מסגרת לאז / היום", "is_placeholder": true},
+    {"id": "c5", "label": "זמן 5", "title": "[שם הזמן החמישי]", "year": "????", "grade": 0.4, "houses": 10,
+     "narration": "[קריינות הזמן החמישי]", "frame": "מסגרת לפרוטוקול", "is_placeholder": true},
+    {"id": "c6", "label": "זמן 6", "title": "[שם הזמן השישי]", "year": "????", "grade": 0.2, "houses": 14,
+     "narration": "[קריינות הזמן השישי]", "frame": "מסגרת להשוואת אז והיום", "is_placeholder": true},
+    {"id": "c7", "label": "היום", "title": "הר ברכה היום", "year": "2026", "grade": 0, "houses": 18,
+     "narration": "[קריינות סיום: חזרה להווה]", "frame": "מסגרת לווידאו עכשווי", "is_placeholder": true}
+  ]
 }
 </script>
 
@@ -171,11 +139,16 @@
 
 <main id="stage" aria-live="off">
   <div class="sky" id="sky"></div>
-  <svg class="land" id="land" aria-hidden="true"></svg>
+  <div class="world" id="world">
+    <svg class="layer far" id="far" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#hills"/></svg>
+    <svg class="land layer" id="land" aria-hidden="true"></svg>
+    <canvas id="depth" aria-hidden="true"></canvas>
+    <svg class="near" id="near" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C200 60 380 130 560 90 C760 40 960 120 1200 70 V200 H0Z" fill="#07060d"/></svg>
+  </div>
   <div class="grade" id="grade"></div>
   <div class="grain" id="grain" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
-  <div class="title"><div class="era" id="era"></div><h2 id="ttl"></h2><span class="year" id="yr"></span></div>
+  <div class="title" id="title"><div class="era" id="era"></div><h2 id="ttl"></h2><span class="year" id="yr"></span></div>
   <figure class="frame"><span id="frm"></span></figure>
   <p class="captions" id="cap" aria-live="polite"></p>
 </main>
@@ -187,7 +160,7 @@
   </div>
   <div class="track">
     <div class="ticks" id="ticks"></div>
-    <input type="range" id="scrub" min="0" max="4" step="1" value="0" aria-label="ציר הזמן">
+    <input type="range" id="scrub" min="0" max="6" step="1" value="0" aria-label="ציר הזמן">
   </div>
   <div class="side">
     <button class="ctl" id="prev" aria-label="פרק קודם">→</button>
@@ -235,6 +208,43 @@ function startAudio(){
   return { ctx, master, whoosh };
 }
 
+/* ---------- D-12: מצלמה ועומק ---------- */
+const cam = {px: 0, py: 0, tx: 0, ty: 0, speed: 0, z: 0};
+const N = innerWidth < 700 ? 70 : 150;
+const dust = Array.from({length: N}, () => ({x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() * 3 + .2, w: Math.random()}));
+const cv = $('depth'), cx = cv.getContext('2d');
+function sizeCanvas(){ const r = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * r; cv.height = innerHeight * r; cx.setTransform(r, 0, 0, r, 0, 0); }
+addEventListener('resize', sizeCanvas); sizeCanvas();
+addEventListener('pointermove', e => { cam.tx = e.clientX / innerWidth - .5; cam.ty = e.clientY / innerHeight - .5; });
+function enableTilt(){   // ג'ירו בטלפון. ב-iOS דורש הרשאה מתוך לחיצה
+  const on = () => addEventListener('deviceorientation', e => { if (e.gamma == null) return;
+    cam.tx = Math.max(-.5, Math.min(.5, e.gamma / 60)); cam.ty = Math.max(-.5, Math.min(.5, (e.beta - 50) / 80)); });
+  try { (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission)
+    ? DeviceOrientationEvent.requestPermission().then(r => r === 'granted' && on()).catch(() => {}) : on(); } catch (_) {}
+}
+function drawDepth(){
+  const g = T[i].grade || 0, w = innerWidth, h = innerHeight, f = Math.min(w, h) * .9;
+  cx.clearRect(0, 0, w, h);
+  const col = g > .3 ? `255,${190 + Math.round((1 - g) * 40)},${120 + Math.round((1 - g) * 80)}` : '200,225,255';
+  for (const d of dust) {
+    const z = ((d.z - cam.z) % 3 + 3) % 3 + .2, k = f / (z * 260);
+    const x = w / 2 + (d.x + cam.px * -.5 / z) * w * .5 * k * 2.2, y = h / 2 + (d.y + cam.py * -.4 / z) * h * .5 * k * 2.2;
+    if (x < -20 || x > w + 20 || y < -20 || y > h + 20) continue;
+    const r = Math.max(.6, 2.6 * k * (.5 + d.w)), a = Math.min(1, (3.2 - z) / 2) * (.25 + .5 * d.w) * (.4 + .6 * (1 - g * .4));
+    cx.fillStyle = `rgba(${col},${a.toFixed(3)})`; cx.beginPath(); cx.arc(x, y, r, 0, 6.2832); cx.fill();
+  }
+}
+const layerEls = [['far', 14, 6, 1.02], ['land', 30, 12, 1.05], ['near', 70, 24, 1]].map(([id, mx, my, sc]) => [$(id), mx, my, sc]);
+function frame(){
+  cam.px += (cam.tx - cam.px) * .06; cam.py += (cam.ty - cam.py) * .06;
+  cam.z += cam.speed * .016; cam.speed *= .965; cam.speed += .004;      // דולי קדימה בדרך כלל איטי ובמעבר בין זמנים חזק
+  for (const [el, mx, my, sc] of layerEls) el.style.transform = `translate3d(${-cam.px * mx}px, ${-cam.py * my}px, 0) scale(${sc + Math.abs(cam.speed) * .012})`;
+  $('world').style.transform = `rotateY(${cam.px * 3}deg) rotateX(${-cam.py * 2}deg)`;
+  drawDepth(); requestAnimationFrame(frame);
+}
+function dolly(){ cam.speed = 5; const t = $('title'); t.classList.remove('dolly'); void t.offsetWidth; t.classList.add('dolly'); }
+if (!reduce) requestAnimationFrame(frame); else drawDepth();   // תנועה מופחתת: תמונה סטטית בלי הנפשה
+
 /* ---------- rendering a chapter ---------- */
 function houses(n){
   let s = '<use href="#hills"/>';
@@ -263,11 +273,13 @@ function paint(){
 function go(n){
   n = Math.max(0, Math.min(T.length - 1, n)); if (n === i) return; i = n;
   audio && !reduce && audio.whoosh();
+  !reduce && dolly();
   (document.startViewTransition && !reduce) ? document.startViewTransition(paint) : paint();
 }
 
 $('ticks').innerHTML = T.map((c, n) => `<button data-n="${n}">${c.label}</button>`).join('');
 $('ticks').addEventListener('click', e => e.target.dataset.n && go(+e.target.dataset.n));
+$('scrub').max = T.length - 1;   // מספר התקופות נקבע מהנתונים, לא מקבוע
 $('scrub').addEventListener('input', e => go(+e.target.value));
 $('prev').addEventListener('click', () => go(i - 1));
 $('next').addEventListener('click', () => go(i + 1));
@@ -283,6 +295,7 @@ $('mute').addEventListener('click', e => {
 // Sound starts only after the user's click on the doors (browsers block autoplay with sound).
 $('enter').addEventListener('click', () => {
   try { audio = startAudio(); } catch (_) { audio = null; }
+  enableTilt();
   const open = () => { $('gate').remove(); paint(); };
   (document.startViewTransition && !reduce) ? document.startViewTransition(open) : open();
 });

@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ארכיון הר ברכה</title>
+<meta name="view-transition" content="same-origin">
+<style>
+:root{--paper:#f3efe6;--ink:#121214;--muted:#5d594f;--line:#d8d0be;--accent:#8a5a2b;--focus:#2b5cff;--card:#fbf8f1;
+ --serif:"Frank Ruhl Libre","David",Georgia,serif;--sans:system-ui,"Segoe UI","Heebo",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans)}
+a,button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#f3efe6;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:10px 20px}
+.brand{font:700 24px var(--serif);margin:0}
+.modes{display:flex;gap:4px;margin-inline-start:auto;background:#2a2a2e;border-radius:99px;padding:3px}
+.modes>*{all:unset;cursor:pointer;padding:6px 16px;border-radius:99px;font-size:16px;color:#d9d4c7}
+.modes>*:focus-visible{outline:3px solid #8fb0ff}
+.modes>[aria-pressed=true]{background:#f3efe6;color:var(--ink);font-weight:600}
+nav.eras{position:sticky;top:56px;z-index:19;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 20px;scrollbar-width:thin}
+nav.eras button{all:unset;cursor:pointer;white-space:nowrap;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:15px}
+nav.eras button[aria-current=true]{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.notice{background:#fff3cf;border-bottom:1px solid #e3d08a;padding:6px 20px;font-size:15px}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:.2em 0 .4em}
+h1{font-size:clamp(34px,6vw,64px)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;margin-bottom:28px}
+.meta{color:var(--muted);font-size:15px}
+ul.topics{padding-inline-start:1.2em;margin:.4em 0}
+figure.art{position:relative;margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+figure.art svg{display:block;width:100%;height:auto}
+.badge{position:absolute;bottom:8px;inset-inline-end:10px;background:rgba(18,18,20,.72);color:#fff;font-size:13px;padding:2px 10px;border-radius:99px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tools input,.tools select{padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;min-height:42px}
+.tools input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{all:unset;cursor:pointer;display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card:hover{border-color:var(--accent)}
+.card:focus-visible{outline:3px solid var(--focus)}
+.card .body{padding:10px 14px}
+.chip{display:inline-block;background:#ebe3cf;border-radius:99px;padding:0 10px;font-size:13px;margin-inline-end:6px}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:8px}
+dl.fields{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+dl.fields dt{color:var(--muted)} dl.fields dd{margin:0}
+.btn{display:inline-block;background:var(--ink);color:#f3efe6;text-decoration:none;border:0;border-radius:6px;padding:10px 18px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin:16px 0}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.cmp{position:relative}
+.cmp .top{position:absolute;inset:0}
+.cmp .tag{position:absolute;top:8px;inset-inline-start:10px;background:rgba(18,18,20,.72);color:#fff;font-size:13px;padding:2px 10px;border-radius:99px;z-index:2}
+.hot{position:absolute;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid #fff;background:var(--accent);color:#fff;cursor:pointer;font-weight:700;box-shadow:0 0 0 2px var(--ink)}
+.hot[aria-pressed=true]{background:var(--focus)}
+details{border-bottom:1px solid var(--line);padding:8px 0} summary{cursor:pointer;font-weight:600}
+bdi{unicode-bidi:isolate}
+footer{padding:24px 20px;color:var(--muted);font-size:14px;text-align:center}
+/* D-17: עוזרי ניווט: מיקום נוכחי, מצב בהסבר, זמן קודם/הבא, שורת מצבים בתחתית בטלפון */
+.where{background:var(--card);border-bottom:1px solid var(--line);padding:6px 20px;font-size:15px;color:var(--muted)}
+.where b{color:var(--ink)}
+.hint{background:#eef3ff;border:1px solid #c5d3f5;border-radius:8px;padding:8px 14px;margin:0 0 14px;font-size:15px}
+.stepper{display:flex;justify-content:space-between;gap:10px;margin:22px 0}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:14px}.diff ul{margin:.3em 0;padding-inline-start:1.1em}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:6px 0}.strip>*{flex:0 0 150px}
+.strip .scene{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px;text-decoration:none;color:inherit;font-size:14px}
+.strip .scene[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.credit{font-size:14px;margin-top:6px}
+@media (max-width:760px){.diff{grid-template-columns:1fr}
+ header.top .modes{position:fixed;inset-inline:12px;bottom:10px;margin:0;justify-content:space-around;z-index:30;box-shadow:0 4px 18px #0006}
+ .modes>*{flex:1;text-align:center;padding:12px 8px;font-size:17px}main{padding-bottom:84px}}
+@media (max-width:760px){.hero{grid-template-columns:1fr}header.top{padding:8px 12px}.modes>*{padding:6px 12px;font-size:15px}nav.eras{padding:8px 12px;top:96px}main{padding:14px 12px}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media (prefers-reduced-motion: no-preference){::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}
+</style>
+</head>
+<body>
+<header class="top">
+ <h1 class="brand">ארכיון הר ברכה</h1>
+ <div class="modes" role="group" aria-label="מצב צפייה">
+  <button type="button" data-mode="site" aria-pressed="true">אתר</button>
+  <button type="button" data-mode="learn" aria-pressed="false">למידה</button>
+  <a data-mode="film" href="../cinema/index.html?era=c1">סרט</a>
+ </div>
+</header>
+<nav class="eras" aria-label="זמנים" id="eras"></nav>
+<div class="where" id="where" role="status" aria-live="polite"></div>
+<div class="notice" role="note">אב־טיפוס: אין כאן תוכן היסטורי אמיתי. כל התוכן הוא מקום שמור.</div>
+<main id="main" tabindex="-1"></main>
+<footer>המחשה בלבד · מסגרת הזמנים מבוססת על מקור אחד (harlap-2021) · אין קואורדינטות<div class="credit">צוות בניית האתר: אלעד חרלפ</div></footer>
+
+<template id="tpl">
+ <input type="search" aria-label="חיפוש בארכיון" placeholder="חיפוש בארכיון" id="t-search">
+ <select aria-label="סינון לפי סוג" id="t-type"></select>
+ <input type="range" id="t-scrub" aria-label="מעבר בין זמנים" min="0" step="0.01">
+ <input type="range" id="t-cmp" aria-label="אז והיום" min="0" max="100" value="50">
+</template>
+<script type="application/json" id="chapters">{
+ "chapters": [
+  {
+   "id": "c1",
+   "label": "רקע",
+   "title": "הר גריזים, הר הברכה",
+   "year": "עד 1982",
+   "grade": 1.0,
+   "houses": 0,
+   "topics": [
+    "שם היישוב ומקורו במקרא",
+    "גאוגרפיה",
+    "ההתיישבות בשומרון מ-1977",
+    "השכנים השומרונים"
+   ],
+   "source": {
+    "id": "harlap-2021",
+    "chapters": "1–2",
+    "pages": "4–21"
+   },
+   "narration": "[קריינות: תיכתב מהמקור, עם מקור לכל טענה]",
+   "frame": "מסגרת לנוף ההר",
+   "is_placeholder": true
+  },
+  {
+   "id": "c2",
+   "label": "1982–1987",
+   "title": "מהיאחזות נח\"ל ליישוב",
+   "year": "1982–1987",
+   "grade": 0.85,
+   "houses": 2,
+   "topics": [
+    "היאחזות הנח\"ל",
+    "האזרוח",
+    "גרעין המשפחות הראשון",
+    "תגובות להקמה"
+   ],
+   "source": {
+    "id": "harlap-2021",
+    "chapters": "3",
+    "pages": "22–30"
+   },
+   "narration": "[קריינות]",
+   "frame": "מסגרת לתמונה ארכיונית",
+   "is_placeholder": true
+  },
+  {
+   "id": "c3",
+   "label": "1988–1993",
+   "title": "גרעין שני ורב ליישוב",
+   "year": "1988–1993",
+   "grade": 0.7,
+   "houses": 5,
+   "topics": [
+    "תקופת הביניים והחשש לנטישה",
+    "גיוס משפחות",
+    "בחירת רב ליישוב",
+    "תנופת בנייה"
+   ],
+   "source": {
+    "id": "harlap-2021",
+    "chapters": "4",
+    "pages": "31–39"
+   },
+   "narration": "[קריינות]",
+   "frame": "מסגרת לעדות מצולמת",
+   "is_placeholder": true
+  },
+  {
+   "id": "c4",
+   "label": "1993–2001",
+   "title": "ממקום עומד לישיבה",
+   "year": "1993–2001",
+   "grade": 0.55,
+   "houses": 8,
+   "topics": [
+    "האגודה השיתופית",
+    "הקמת הישיבה",
+    "בוגרי הישיבה מתיישבים"
+   ],
+   "source": {
+    "id": "harlap-2021",
+    "chapters": "5",
+    "pages": "40–49"
+   },
+   "narration": "[קריינות]",
+   "frame": "מסגרת למסמך",
+   "is_placeholder": true
+  },
+  {
+   "id": "c5",
+   "label": "הבראה",
+   "title": "יציאה לחירות כלכלית",
+   "year": "unknown",
+   "grade": 0.4,
+   "houses": 10,
+   "topics": [
+    "שכונת האשקוביות",
+    "חובות ותקציב",
+    "החלטות שמשנות מציאות"
+   ],
+   "source": {
+    "id": "harlap-2021",
+    "chapters": "6",
+    "pages": "50–59"
+   },
+   "narration": "[קריינות]",
+   "frame": "מסגרת לפרוטוקול",
+   "is_placeholder": true
+  },
+  {
+   "id": "c6",
+   "label": "2001 ואילך",
+   "title": "הר ברכה כסטארט־אפ",
+   "year": "2001 ואילך",
+   "grade": 0.2,
+   "houses": 14,
+   "topics": [
+    "הון אנושי",
+    "בקרה והתייעלות",
+    "פיתוח וחדשנות"
+   ],
+   "source": {
+    "id": "harlap-2021",
+    "chapters": "7",
+    "pages": "60–78"
+   },
+   "narration": "[קריינות]",
+   "frame": "מסגרת לאז והיום",
+   "is_placeholder": true
+  },
+  {
+   "id": "c7",
+   "label": "היום",
+   "title": "כאן בונים",
+   "year": "2026",
+   "grade": 0,
+   "houses": 18,
+   "topics": [
+    "השכונות כשכבות זמן",
+    "דירות למגורים ודירות להשכרה",
+    "היישוב והישיבה"
+   ],
+   "source": {
+    "id": "harlap-2021",
+    "chapters": "8",
+    "pages": "79–93"
+   },
+   "narration": "[קריינות סיום]",
+   "frame": "מסגרת לווידאו עכשווי",
+   "is_placeholder": true
+  }
+ ]
+}</script>
+<script type="application/json" id="items">{
+ "items": [
+  {
+   "id": "it-c1-1",
+   "era": "c1",
+   "type": "תמונה",
+   "title": "[תמונה מקום־שמור 1]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c1-2",
+   "era": "c1",
+   "type": "מסמך",
+   "title": "[מסמך מקום־שמור 2]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c1-3",
+   "era": "c1",
+   "type": "עדות",
+   "title": "[עדות מקום־שמור 3]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c1-4",
+   "era": "c1",
+   "type": "וידאו",
+   "title": "[וידאו מקום־שמור 4]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c2-1",
+   "era": "c2",
+   "type": "תמונה",
+   "title": "[תמונה מקום־שמור 1]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c2-2",
+   "era": "c2",
+   "type": "מסמך",
+   "title": "[מסמך מקום־שמור 2]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c2-3",
+   "era": "c2",
+   "type": "עדות",
+   "title": "[עדות מקום־שמור 3]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c2-4",
+   "era": "c2",
+   "type": "וידאו",
+   "title": "[וידאו מקום־שמור 4]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c3-1",
+   "era": "c3",
+   "type": "תמונה",
+   "title": "[תמונה מקום־שמור 1]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c3-2",
+   "era": "c3",
+   "type": "מסמך",
+   "title": "[מסמך מקום־שמור 2]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c3-3",
+   "era": "c3",
+   "type": "עדות",
+   "title": "[עדות מקום־שמור 3]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c3-4",
+   "era": "c3",
+   "type": "וידאו",
+   "title": "[וידאו מקום־שמור 4]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c4-1",
+   "era": "c4",
+   "type": "תמונה",
+   "title": "[תמונה מקום־שמור 1]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c4-2",
+   "era": "c4",
+   "type": "מסמך",
+   "title": "[מסמך מקום־שמור 2]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c4-3",
+   "era": "c4",
+   "type": "עדות",
+   "title": "[עדות מקום־שמור 3]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c4-4",
+   "era": "c4",
+   "type": "וידאו",
+   "title": "[וידאו מקום־שמור 4]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c5-1",
+   "era": "c5",
+   "type": "תמונה",
+   "title": "[תמונה מקום־שמור 1]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c5-2",
+   "era": "c5",
+   "type": "מסמך",
+   "title": "[מסמך מקום־שמור 2]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c5-3",
+   "era": "c5",
+   "type": "עדות",
+   "title": "[עדות מקום־שמור 3]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c5-4",
+   "era": "c5",
+   "type": "וידאו",
+   "title": "[וידאו מקום־שמור 4]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c6-1",
+   "era": "c6",
+   "type": "תמונה",
+   "title": "[תמונה מקום־שמור 1]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c6-2",
+   "era": "c6",
+   "type": "מסמך",
+   "title": "[מסמך מקום־שמור 2]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c6-3",
+   "era": "c6",
+   "type": "עדות",
+   "title": "[עדות מקום־שמור 3]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c6-4",
+   "era": "c6",
+   "type": "וידאו",
+   "title": "[וידאו מקום־שמור 4]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c7-1",
+   "era": "c7",
+   "type": "תמונה",
+   "title": "[תמונה מקום־שמור 1]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c7-2",
+   "era": "c7",
+   "type": "מסמך",
+   "title": "[מסמך מקום־שמור 2]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c7-3",
+   "era": "c7",
+   "type": "עדות",
+   "title": "[עדות מקום־שמור 3]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  },
+  {
+   "id": "it-c7-4",
+   "era": "c7",
+   "type": "וידאו",
+   "title": "[וידאו מקום־שמור 4]",
+   "date": "unknown",
+   "source": "[מקור: יוזן עם הקטלוג]",
+   "rights": "unknown",
+   "is_placeholder": true
+  }
+ ]
+}</script>
+<script type="application/json" id="questions">{
+ "questions": [
+  {
+   "era": "c1",
+   "claim_id": "[claim-c1-1]",
+   "q": "[מה היה כאן לפני כל השאר?]",
+   "a": "[תשובה: תיכתב מהמקור]",
+   "source": "[מקור: יוזן]",
+   "is_placeholder": true
+  },
+  {
+   "era": "c2",
+   "claim_id": "[claim-c2-1]",
+   "q": "[מה השתנה בין רקע ל1982–1987?]",
+   "a": "[תשובה: תיכתב מהמקור]",
+   "source": "[מקור: יוזן]",
+   "is_placeholder": true
+  },
+  {
+   "era": "c3",
+   "claim_id": "[claim-c3-1]",
+   "q": "[מה השתנה בין 1982–1987 ל1988–1993?]",
+   "a": "[תשובה: תיכתב מהמקור]",
+   "source": "[מקור: יוזן]",
+   "is_placeholder": true
+  },
+  {
+   "era": "c4",
+   "claim_id": "[claim-c4-1]",
+   "q": "[מה השתנה בין 1988–1993 ל1993–2001?]",
+   "a": "[תשובה: תיכתב מהמקור]",
+   "source": "[מקור: יוזן]",
+   "is_placeholder": true
+  },
+  {
+   "era": "c5",
+   "claim_id": "[claim-c5-1]",
+   "q": "[מה השתנה בין 1993–2001 להבראה?]",
+   "a": "[תשובה: תיכתב מהמקור]",
+   "source": "[מקור: יוזן]",
+   "is_placeholder": true
+  },
+  {
+   "era": "c6",
+   "claim_id": "[claim-c6-1]",
+   "q": "[מה השתנה בין הבראה ל2001 ואילך?]",
+   "a": "[תשובה: תיכתב מהמקור]",
+   "source": "[מקור: יוזן]",
+   "is_placeholder": true
+  },
+  {
+   "era": "c7",
+   "claim_id": "[claim-c7-1]",
+   "q": "[מה השתנה בין 2001 ואילך להיום?]",
+   "a": "[תשובה: תיכתב מהמקור]",
+   "source": "[מקור: יוזן]",
+   "is_placeholder": true
+  }
+ ]
+}</script>
+<script>
+const DEFAULT_MODE = 'site';
+const $ = s => document.querySelector(s);
+const CH = JSON.parse($('#chapters').textContent).chapters;
+const ITEMS = JSON.parse($('#items').textContent).items;
+const QS = JSON.parse($('#questions').textContent).questions;
+const MODES = ['site', 'learn', 'film'];
+const TPL = id => document.getElementById('tpl').content.getElementById(id).cloneNode(true);
+const byId = id => CH.find(c => c.id === id);
+
+/* ---------- element helper (text only via textContent) ---------- */
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === false || v == null) continue;
+    if (k === 'on') for (const [e, f] of Object.entries(v)) el.addEventListener(e, f);
+    else if (k === 'html') el.innerHTML = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat()) if (k != null) el.append(k.nodeType ? k : document.createTextNode(k));
+  return el;
+}
+const yearEl = c => h('bdi', {}, c.year && c.year !== 'unknown' ? c.year : c.label);
+
+/* ---------- state lives in the URL: ?era=&mode=&item=&q=&type= ---------- */
+function readState() {
+  const P = new URLSearchParams(location.search);
+  const era = byId(P.get('era')) ? P.get('era') : CH[0].id;
+  const mode = MODES.includes(P.get('mode')) ? P.get('mode') : DEFAULT_MODE;
+  return { era, mode, item: P.get('item') || '', q: P.get('q') || '', type: P.get('type') || '' };
+}
+let S = readState();
+function url(st) {
+  const P = new URLSearchParams({ era: st.era, mode: st.mode });
+  if (st.item) P.set('item', st.item); if (st.q) P.set('q', st.q); if (st.type) P.set('type', st.type);
+  return '?' + P;
+}
+function setState(patch, { push = true } = {}) {
+  S = { ...S, ...patch };
+  if (patch.era && !('item' in patch)) S.item = '';
+  history[push ? 'pushState' : 'replaceState'](null, '', url(S));
+  render();
+}
+addEventListener('popstate', () => { S = readState(); render(); });
+
+/* ---------- illustration: hills, houses by chapter.houses, sepia by chapter.grade (design only) ---------- */
+const mixc = (a, b, t) => { const p = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), A = p(a), B = p(b);
+  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+const ridge = x => 300 - 70 * Math.exp(-(((x - 310) / 165) ** 2)) - 50 * Math.exp(-(((x - 640) / 130) ** 2));
+function artSvg(grade, houses, id) {
+  const sky0 = mixc('#e6eef5', '#d9c39a', grade), sky1 = mixc('#f4f7fa', '#efe1c2', grade), ground = mixc('#46604a', '#6f5a3c', grade), wall = mixc('#f6f3ec', '#ecdcbc', grade);
+  let d = 'M-10 430'; for (let x = -10; x <= 970; x += 20) d += ` L${x} ${ridge(x).toFixed(1)}`; d += ' L970 430Z';
+  let hs = ''; const n = Math.ceil(houses);
+  for (let i = 0; i < n; i++) {
+    const row = i < 9 ? 0 : 1, k = i % 9, x = 800 - k * 75 - (row ? 37 : 0), y = ridge(x) + row * 42 - 3, f = Math.min(1, houses - i);
+    const w = 36 * f, ht = 22 * f;
+    hs += `<g stroke="#121214" stroke-width="1.4" fill="${wall}"><rect x="${x - w / 2}" y="${y - ht}" width="${w}" height="${ht}"/><path d="M${x - w / 2 - 3} ${y - ht} L${x} ${y - ht - 13 * f} L${x + w / 2 + 3} ${y - ht}Z"/></g>`;
+  }
+  const sun = `<circle cx="${grade > .5 ? 230 : 700}" cy="110" r="34" fill="${mixc('#f7e7a6', '#e8c777', grade)}" opacity=".9"/>`;
+  return `<svg viewBox="0 0 960 420" role="img" aria-label="איור מקום שמור של הר ובתים"><defs><linearGradient id="sk${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky0}"/><stop offset="1" stop-color="${sky1}"/></linearGradient></defs>`
+    + `<rect width="960" height="420" fill="url(#sk${id})"/>${sun}<path d="${d}" fill="${ground}" stroke="#121214" stroke-width="2"/>${hs}`
+    + `<rect width="960" height="420" fill="rgb(150,105,50)" opacity="${(.2 * grade).toFixed(3)}" style="mix-blend-mode:multiply"/></svg>`;
+}
+let artN = 0;
+const art = (c, extra) => { const f = h('figure', { class: 'art' }); f.innerHTML = artSvg(c.grade, c.houses, ++artN); f.append(h('span', { class: 'badge' }, 'המחשה')); if (extra) f.append(extra); return f; };
+
+/* ---------- chrome: mode switcher + era bar ---------- */
+function renderChrome() {
+  for (const b of document.querySelectorAll('.modes [data-mode]')) {
+    const m = b.dataset.mode;
+    if (m === 'film') { b.href = '../cinema/index.html?era=' + S.era; b.setAttribute('aria-pressed', S.mode === 'film'); }
+    else b.setAttribute('aria-pressed', S.mode === m);
+    if (!b._bound && m !== 'film') { b._bound = true; b.addEventListener('click', () => setState({ mode: m })); }
+  }
+  const nav = $('#eras'); nav.replaceChildren(...CH.map(c => h('button', { type: 'button', 'aria-current': c.id === S.era, title: c.title, on: { click: () => setState({ era: c.id }) } }, h('bdi', {}, c.label))));
+  const cur = nav.querySelector('[aria-current=true]'); cur && cur.scrollIntoView?.({ inline: 'center', block: 'nearest' });
+}
+
+/* ---------- D-17: מיקום, הסבר מצב, זמן קודם/הבא ---------- */
+const MODE_HINT = {
+  site: 'מצב אתר: מדפדפים בפריטים של הזמן, מחפשים ומסננים, ופותחים פריט לראות מקור וזכויות.',
+  learn: 'מצב למידה: גוררים בין זמנים, משווים אז והיום, לוחצים על נקודות ועונים על "מה השתנה?".',
+  film: 'מצב סרט: חוויה קולנועית קצרה שמתחילה מהזמן שבחרתם. אפשר לצאת בכל רגע ולחזור לאותו זמן.' };
+const MODE_NAME = { site: 'אתר', learn: 'למידה', film: 'סרט' };
+function hintEl() { return h('p', { class: 'hint' }, MODE_HINT[S.mode]); }
+function stepper() {
+  const i = CH.findIndex(c => c.id === S.era), prev = CH[i - 1], next = CH[i + 1];
+  const b = (c, t) => c ? h('button', { class: 'btn alt', type: 'button', on: { click: () => { setState({ era: c.id }); scrollTo(0, 0); } } }, t, ' ', h('bdi', {}, c.label)) : h('span');
+  return h('div', { class: 'stepper' }, b(prev, '→ הזמן הקודם:'), b(next, 'הזמן הבא: ←'));
+}
+function renderWhere() {
+  const c = byId(S.era), it = S.item && ITEMS.find(x => x.id === S.item);
+  $('#where').replaceChildren('אתם כאן: ', h('b', {}, MODE_NAME[S.mode]), ' › ', h('b', {}, c.label), it ? [' › ', it.title] : '', ` · זמן ${CH.findIndex(x => x.id === c.id) + 1} מתוך ${CH.length}`);
+}
+
+/* ---------- site mode ---------- */
+function itemCard(it) {
+  const c = byId(it.era);
+  return h('button', { class: 'card', type: 'button', on: { click: () => setState({ item: it.id }) } },
+    art({ grade: c.grade, houses: Math.min(c.houses, 3) }), h('div', { class: 'body' }, h('span', { class: 'chip' }, it.type), h('b', {}, it.title), h('div', { class: 'meta' }, c.label)));
+}
+function siteView() {
+  const c = byId(S.era), root = h('div');
+  if (S.item) {
+    const it = ITEMS.find(i => i.id === S.item);
+    if (it) {
+      const ic = byId(it.era);
+      root.append(h('a', { href: url({ ...S, item: '' }), class: 'btn alt', on: { click: e => { e.preventDefault(); setState({ item: '' }); } } }, '← חזרה לזמן'),
+        h('h1', {}, it.title), art(ic),
+        h('dl', { class: 'fields' }, h('dt', {}, 'סוג'), h('dd', {}, it.type), h('dt', {}, 'זמן'), h('dd', {}, ic.label), h('dt', {}, 'תאריך'), h('dd', {}, it.date),
+          h('dt', {}, 'מקור'), h('dd', {}, it.source), h('dt', {}, 'זכויות'), h('dd', {}, it.rights)),
+        h('p', { class: 'meta' }, 'הפריט הוא מקום שמור. מקור וזכויות יוזנו מהקטלוג.'));
+      return root;
+    }
+  }
+  const types = [...new Set(ITEMS.map(i => i.type))];
+  const q = S.q.trim();
+  root.append(hintEl());
+  root.append(h('section', { class: 'hero' }, h('div', {}, h('div', { class: 'meta' }, 'זמן ', yearEl(c)), h('h1', {}, c.title),
+      h('ul', { class: 'topics' }, c.topics.map(t => h('li', {}, t))),
+      h('p', { class: 'meta' }, `מקור המסגרת: ${c.source.id}, פרק ${c.source.chapters}, עמ׳ `, h('bdi', {}, c.source.pages)), h('p', {}, c.narration)), art(c)));
+  const search = TPL('t-search'); search.value = S.q;
+  const sel = TPL('t-type'); sel.append(h('option', { value: '' }, 'כל הסוגים'), ...types.map(t => h('option', { value: t, selected: t === S.type }, t)));
+  search.addEventListener('input', () => { S = { ...S, q: search.value }; history.replaceState(null, '', url(S)); list(); });
+  sel.addEventListener('change', () => { S = { ...S, type: sel.value }; history.replaceState(null, '', url(S)); list(); });
+  const box = h('div'), title = h('h2');
+  function list() {
+    const qq = S.q.trim(), pool = qq ? ITEMS : ITEMS.filter(i => i.era === S.era);
+    const res = pool.filter(i => (!S.type || i.type === S.type) && (!qq || (i.title + i.type + byId(i.era).label).includes(qq)));
+    title.textContent = qq ? `תוצאות חיפוש בכל הזמנים (${res.length})` : `פריטים בזמן הזה (${res.length})`;
+    box.replaceChildren(res.length ? h('div', { class: 'grid' }, res.map(itemCard)) : h('div', { class: 'empty' }, 'לא נמצאו פריטים. נסו חיפוש אחר.'));
+  }
+  root.append(h('div', { class: 'tools' }, search, sel), title, box, stepper()); list();
+  return root;
+}
+
+/* ---------- learn mode: scrubber that morphs between eras, then/now, hotspots, questions ---------- */
+function learnView() {
+  const idx = CH.findIndex(c => c.id === S.era), c = CH[idx], root = h('div');
+  const fig = art(c), figHold = h('div', {}, fig), cap = h('div', { class: 'meta' });
+  const scr = TPL('t-scrub'); scr.max = CH.length - 1; scr.value = idx;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const show = v => { const i = Math.floor(v), j = Math.min(CH.length - 1, i + 1), t = v - i, a = CH[i], b = CH[j];
+    const f = h('figure', { class: 'art' }); f.innerHTML = artSvg(lerp(a.grade, b.grade, t), lerp(a.houses, b.houses, t), ++artN); f.append(h('span', { class: 'badge' }, 'המחשה'));
+    figHold.replaceChildren(f); cap.textContent = CH[Math.round(v)].label + ' · ' + CH[Math.round(v)].title; };
+  scr.addEventListener('input', () => show(+scr.value));
+  scr.addEventListener('change', () => setState({ era: CH[Math.round(+scr.value)].id }, { push: false }));
+  cap.textContent = c.label + ' · ' + c.title;
+  root.append(hintEl(), h('h1', {}, 'למידה: ', c.label), h('div', { class: 'panel' }, h('label', {}, 'גררו כדי לעבור בין זמנים', scr), figHold, cap));
+
+  // מה השתנה מהזמן הקודם: נושאי שני הזמנים זה לצד זה (מתוך מסגרת הזמנים, לא עובדות חדשות)
+  if (CH[idx - 1]) { const pv = CH[idx - 1];
+    root.append(h('div', { class: 'panel' }, h('h2', {}, 'מה השתנה מהזמן הקודם?'), h('div', { class: 'diff' },
+      h('div', {}, h('b', {}, pv.label), h('ul', {}, pv.topics.map(t => h('li', {}, t)))), h('div', {}, h('b', {}, c.label), h('ul', {}, c.topics.map(t => h('li', {}, t))))),
+      h('p', { class: 'meta' }, 'הרשימות הן נושאי המסגרת בלבד. הסבר ממוקר ייכתב מהמחקר.'))); }
+  // then / now
+  const now = CH[CH.length - 1], then = h('div', { class: 'top' }, art(c)), cmpR = TPL('t-cmp');
+  const topEl = then; const setCmp = v => { topEl.style.clipPath = `inset(0 0 0 ${100 - v}%)`; }; setCmp(50);
+  cmpR.addEventListener('input', () => setCmp(+cmpR.value));
+  root.append(h('div', { class: 'panel' }, h('h2', {}, 'אז והיום'), h('div', { class: 'cmp' }, art(now), then, h('span', { class: 'tag' }, `אז: ${c.label} · היום: ${now.label}`)), cmpR,
+    h('p', { class: 'meta' }, 'שני המסגרים הם איורי מקום שמור. תמונות אמיתיות יחליפו אותם.')));
+
+  // hotspots
+  const out = h('div', { class: 'meta', 'aria-live': 'polite' }, 'בחרו נקודה על האיור.');
+  const spots = [[22, 62], [48, 48], [78, 64]].slice(0, Math.min(3, c.topics.length));
+  const wrap = h('div', { style: 'position:relative' }, art(c));
+  const btns = spots.map(([x, y], i) => h('button', { class: 'hot', type: 'button', 'aria-pressed': false, 'aria-label': `נקודה חמה ${i + 1}: ${c.topics[i]}`, style: `left:${x}%;top:${y}%`,
+    on: { click: () => { btns.forEach((b, j) => b.setAttribute('aria-pressed', j === i)); out.textContent = `${c.topics[i]}. [פרטים יתווספו מהמקור: ${c.source.id}, פרק ${c.source.chapters}]`; } } }, i + 1));
+  btns.forEach(b => wrap.firstChild.append(b));
+  root.append(h('div', { class: 'panel' }, h('h2', {}, 'נקודות חמות'), wrap, out));
+
+  // questions: each tied to a claim_id (placeholder until the catalog has sourced claims)
+  const qs = QS.filter(q => q.era === c.id);
+  root.append(h('div', { class: 'panel' }, h('h2', {}, 'מה השתנה?'), qs.map(q => h('details', {}, h('summary', {}, q.q), h('p', {}, q.a), h('p', { class: 'meta' }, `טענה ${q.claim_id} · ${q.source}`)))), stepper());
+  return root;
+}
+
+/* ---------- film mode: launch panel (entering the film is a choice) ---------- */
+function filmView() {
+  const c = byId(S.era);
+  const strip = h('div', { class: 'strip', role: 'list', 'aria-label': 'סצנות הסרט לפי זמן' }, CH.map(x => h('a', { class: 'scene', role: 'listitem', 'aria-current': x.id === c.id, href: '../cinema/index.html?era=' + x.id }, h('b', {}, x.label), h('div', {}, x.title))));
+  return h('div', {}, hintEl(), h('h1', {}, 'סרט: ', c.label), h('div', { class: 'panel' }, h('h2', {}, 'לפני שמתחילים'), h('ul', {}, h('li', {}, 'הסרט נראה הכי טוב כשהמסך אופקי.'), h('li', {}, 'הקול מתחיל רק אחרי לחיצה. אפשר להשתיק במקש M. יש כתוביות.'), h('li', {}, 'בהעדפת "פחות תנועה" המעברים מתקצרים.')), h('h2', {}, 'קפיצה לזמן אחר בסרט'), strip),
+    h('div', { class: 'panel' }, h('p', {}, 'הסרט מתחיל בסצנה של הזמן הנוכחי. ביציאה חוזרים לכאן, לאותו זמן.'),
+      h('a', { class: 'btn', href: '../cinema/index.html?era=' + c.id }, 'הפעל סרט מהזמן הזה'), ' ',
+      h('button', { class: 'btn alt', type: 'button', on: { click: () => setState({ mode: 'site' }) } }, 'חזרה לאתר')), art(c));
+}
+
+function render() {
+  const paint = () => {
+    renderChrome(); renderWhere(); const m = $('#main');
+    m.replaceChildren(S.mode === 'learn' ? learnView() : S.mode === 'film' ? filmView() : siteView());
+    document.title = `${byId(S.era).label} · ארכיון הר ברכה`;
+  };
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(paint); else paint();
+}
+history.replaceState(null, '', url(S));
+render();
+</script>
+</body>
+</html>

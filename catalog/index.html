@@ -1,144 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>קטלוג הארכיון · שדות וסוגי פריטים</title>
+<title>קטלוג ארכיון הר ברכה: הדגמה ללמידה</title>
 <style>
-  :root { --bg:#1a1410; --fg:#f4ebe0; --muted:#c9b8a4; --card:#2a211b; --acc:#e8c27a; --line:#3d322a; }
-  * { box-sizing:border-box }
-  body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
-  main { max-width:800px; margin:0 auto; padding:20px 16px 64px; }
-  a { color:var(--acc) }
-  h1 { font-size:1.6rem; margin:8px 0 4px }
-  .sub { color:var(--muted); margin-bottom:20px }
-  .banner { background:#4a2a12; border:1px solid #c47a3a; border-radius:12px; padding:12px 14px; margin:16px 0; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:14px 0; }
-  table { width:100%; border-collapse:collapse; font-size:.92rem }
-  th,td { text-align:right; border-bottom:1px solid var(--line); padding:8px 6px; vertical-align:top }
-  th { color:var(--muted); font-weight:600 }
-  code { font-size:.85em }
-  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px }
-  .tag { background:#3d322a; border-radius:999px; padding:2px 10px; font-size:.8rem }
-  .tag.dim { opacity:.8 }
-  .tag.warn { background:#5a3a14; color:#f3d39a }
-  dl { display:grid; grid-template-columns:7rem 1fr; gap:6px 10px; margin:10px 0 0 }
-  dt { color:var(--muted) }
-  dd { margin:0 }
-  .back { display:inline-block; margin-bottom:8px }
+:root{--bg:#14121f;--card:#1f1c33;--ink:#f1ead9;--mute:#b7b0c8;--acc:#e8b86a;--line:#3a3658}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,"Segoe UI",Arial,sans-serif}
+header,main{max-width:960px;margin:auto;padding:16px}
+h1{font-size:1.6rem;margin:.4em 0}h2{font-size:1.2rem;color:var(--acc);margin-top:1.6em}
+.note{background:#3a2d12;border:1px solid var(--acc);padding:10px 14px;border-radius:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;min-height:44px}
+.chips button[aria-pressed=true]{background:var(--acc);color:#1b1608}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:.2em 0;font-size:1.05rem}.tag{display:inline-block;font-size:.8rem;border:1px solid var(--line);border-radius:6px;padding:1px 8px;margin-inline-end:6px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:start;vertical-align:top}
+code{direction:ltr;unicode-bidi:isolate;color:var(--acc)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:8px 0}
+.wrap{overflow-x:auto}
 </style>
 </head>
 <body>
+<header>
+<h1>קטלוג ארכיון הר ברכה</h1>
+<p class="note">הדגמה. אין כאן תוכן היסטורי אמיתי. הפריטים בדויים ונועדו להסביר את שדות הקטלוג. כדי לענות על השאלה "האם השדות והסוגים מכסים את הארכיון?", עברו על הסוגים, על השדות ועל הפריטים, וכתבו מה חסר.</p>
+</header>
 <main>
-  <a class="back" href="../index.html">← חזרה לתפריט</a>
-  <h1>מודל הקטלוג של ארכיון הר ברכה</h1>
-  <p class="sub">זה מה שהמערכת יודעת לתאר היום. כל הפריטים למטה הם דוגמאות בדויות בלבד — עדיין אין פריטים אמיתיים מאושרים בארכיון.</p>
-  <div class="banner"><b>שאלה אליך:</b> האם השדות וסוגי הפריטים האלה מכסים את מה שאתה מצפה לו בארכיון הר ברכה? אפשר גם להגיד מה חסר (למשל סרטון, מכתב, הקלטה, תוכנית בנייה).</div>
+<h2>1. סוגי פריטים</h2>
+<p>כל פריט בארכיון הוא אחד מהסוגים האלה. אם חסר סוג שאתם מכירים (למשל "קול קורא", "מכתב", "ציור ילדים"), רשמו אותו.</p>
+<div class="chips" id="types" role="group" aria-label="סינון לפי סוג"></div>
 
-  <div class="card">
-    <h2>סוגי פריטים שמופיעים במודל</h2>
-    <p>תצלום, מסמך, עדות, מפה. אפשר להרחיב (סרטון, הקלטה, מכתב וכו') בלי לשבור את הצינור.</p>
-  </div>
+<h2>2. הפריטים</h2>
+<div class="grid" id="items" aria-live="polite"></div>
 
-  <div class="card">
-    <h2>השדות</h2>
-    <table>
-      <tr><th>שדה</th><th>בעברית</th><th>למה זה קיים</th></tr>
-      <tr><td><code>id</code></td><td>מזהה</td><td>מזהה ייחודי לפריט, למשל HB-…</td></tr>
-<tr><td><code>type</code></td><td>סוג פריט</td><td>photo, document, testimony, map (ועוד סוגים אפשר להוסיף)</td></tr>
-<tr><td><code>title_he</code></td><td>כותרת בעברית</td><td>שם הפריט שמוצג באתר ובקטלוג</td></tr>
-<tr><td><code>description_he</code></td><td>תיאור בעברית</td><td>מה רואים או שומעים בפריט</td></tr>
-<tr><td><code>date</code></td><td>תאריך</td><td>מתי זה קרה, כולל דיוק (שנה / חודש / יום / טווח)</td></tr>
-<tr><td><code>rights</code></td><td>זכויות</td><td>owned / licensed / public_domain / permission_granted / unknown — בלי זכויות ברורות אין פרסום</td></tr>
-<tr><td><code>sensitivity</code></td><td>רגישות</td><td>public / community / private / restricted / security — פרטי, מוגבל וביטחוני לא עולים לאתר</td></tr>
-<tr><td><code>people</code></td><td>אנשים</td><td>מי מופיע בפריט, כולל הסכמה אם מדובר באדם חי</td></tr>
-<tr><td><code>places</code></td><td>מקומות</td><td>איפה זה התרחש</td></tr>
-<tr><td><code>claims</code></td><td>טענות</td><td>עובדה / עדות / הערכה / פרשנות / מחלוקת — לכל טענה חייב להיות מקור</td></tr>
-<tr><td><code>publish_status</code></td><td>סטטוס פרסום</td><td>draft / ready_for_review / (פרסום רק אחרי אישור שלך ושער הבטיחות)</td></tr>
-<tr><td><code>sources</code></td><td>מקורות</td><td>ציטוט ומקור לכל טענה עובדתית</td></tr>
-    </table>
-  </div>
+<h2>3. שדות הקטלוג</h2>
+<div class="wrap"><table id="fields"><thead><tr><th>שדה</th><th>מה זה</th><th>ערכים אפשריים</th></tr></thead><tbody></tbody></table></div>
 
-  <h2>פריטי הדגמה (בדויים)</h2>
-  <p class="sub">קטלוג הדגמה בלבד. כל הפריטים, הטענות והמקורות בדויים ואינם מתארים את הר ברכה במציאות.</p>
-  
-    <article class="card">
-      <div class="tags">
-        <span class="tag">תצלום</span>
-        <span class="tag dim">טיוטה</span>
-        <span class="tag warn">הדגמה בדויה</span>
-      </div>
-      <h3>פריט הדגמה: תצלום של מבנה ציבור (בדוי)</h3>
-      <p>תצלום לדוגמה שנועד להדגים את שדות הקטלוג.</p>
-      <dl>
-        <dt>מזהה</dt><dd><code>HB-DEMO-0001</code></dd>
-        <dt>תאריך</dt><dd>{&quot;value&quot;: &quot;199X&quot;, &quot;precision&quot;: &quot;decade&quot;, &quot;basis&quot;: &quot;estimate&quot;}</dd>
-        <dt>זכויות</dt><dd>{&quot;status&quot;: &quot;unknown&quot;, &quot;holder&quot;: null}</dd>
-        <dt>רגישות</dt><dd>community</dd>
-        <dt>אנשים</dt><dd>—</dd>
-        <dt>מקומות</dt><dd>מקום הדגמה א</dd>
-        <dt>טענות</dt><dd>· estimate: [טענת הדגמה] התצלום צולם בעשור המוקדם של היישוב.</dd>
-      </dl>
-    </article>
-    <article class="card">
-      <div class="tags">
-        <span class="tag">מסמך</span>
-        <span class="tag dim">מוכן לבדיקה</span>
-        <span class="tag warn">הדגמה בדויה</span>
-      </div>
-      <h3>פריט הדגמה: פרוטוקול ישיבה (בדוי)</h3>
-      <p>מסמך לדוגמה עם טענה עובדתית ומקור.</p>
-      <dl>
-        <dt>מזהה</dt><dd><code>HB-DEMO-0002</code></dd>
-        <dt>תאריך</dt><dd>{&quot;value&quot;: &quot;199X-0X&quot;, &quot;precision&quot;: &quot;month&quot;, &quot;basis&quot;: &quot;source&quot;}</dd>
-        <dt>זכויות</dt><dd>{&quot;status&quot;: &quot;permission_granted&quot;, &quot;holder&quot;: &quot;גורם הדגמה&quot;}</dd>
-        <dt>רגישות</dt><dd>public</dd>
-        <dt>אנשים</dt><dd>—</dd>
-        <dt>מקומות</dt><dd>—</dd>
-        <dt>טענות</dt><dd>· fact: [טענת הדגמה] בישיבה הוחלט על הקמת מבנה ציבור.<br>· interpretation: [טענת הדגמה] ההחלטה נבעה מגידול באוכלוסייה.</dd>
-      </dl>
-    </article>
-    <article class="card">
-      <div class="tags">
-        <span class="tag">עדות</span>
-        <span class="tag dim">טיוטה</span>
-        <span class="tag warn">הדגמה בדויה</span>
-      </div>
-      <h3>פריט הדגמה: עדות בעל־פה של תושב (בדוי)</h3>
-      <p>עדות לדוגמה של אדם חי ללא הסכמה מתועדת, ולכן היא מסווגת פרטית.</p>
-      <dl>
-        <dt>מזהה</dt><dd><code>HB-DEMO-0003</code></dd>
-        <dt>תאריך</dt><dd>{&quot;value&quot;: &quot;unknown&quot;, &quot;precision&quot;: &quot;unknown&quot;, &quot;basis&quot;: &quot;estimate&quot;}</dd>
-        <dt>זכויות</dt><dd>{&quot;status&quot;: &quot;unknown&quot;, &quot;holder&quot;: null}</dd>
-        <dt>רגישות</dt><dd>private</dd>
-        <dt>אנשים</dt><dd>תושב הדגמה</dd>
-        <dt>מקומות</dt><dd>מקום הדגמה ב</dd>
-        <dt>טענות</dt><dd>· testimony: [טענת הדגמה] לפי העדות, המשפחות הראשונות הגיעו בחורף.<br>· dispute: [טענת הדגמה] קיימת מחלוקת לגבי עונת ההגעה.</dd>
-      </dl>
-    </article>
-    <article class="card">
-      <div class="tags">
-        <span class="tag">מפה</span>
-        <span class="tag dim">טיוטה</span>
-        <span class="tag warn">הדגמה בדויה</span>
-      </div>
-      <h3>פריט הדגמה: מפה עם מידע רגיש (בדוי)</h3>
-      <p>פריט לדוגמה שמסומן רגיש ביטחונית ולכן נשאר טיוטה פנימית.</p>
-      <dl>
-        <dt>מזהה</dt><dd><code>HB-DEMO-0004</code></dd>
-        <dt>תאריך</dt><dd>{&quot;value&quot;: &quot;unknown&quot;, &quot;precision&quot;: &quot;unknown&quot;, &quot;basis&quot;: &quot;estimate&quot;}</dd>
-        <dt>זכויות</dt><dd>{&quot;status&quot;: &quot;unknown&quot;, &quot;holder&quot;: null}</dd>
-        <dt>רגישות</dt><dd>security</dd>
-        <dt>אנשים</dt><dd>—</dd>
-        <dt>מקומות</dt><dd>—</dd>
-        <dt>טענות</dt><dd>—</dd>
-      </dl>
-    </article>
+<h2>4. מקורות</h2>
+<div id="sources"></div>
 
-  <div class="card">
-    <h2>מקורות ההדגמה</h2>
-    <ul><li><b>SRC-DEMO-01</b> — הערכת מקטלג (הדגמה)</li><li><b>SRC-DEMO-02</b> — מסמך הדגמה, ארכיון הדגמה</li><li><b>SRC-DEMO-03</b> — ראיון הדגמה</li></ul>
-  </div>
+<h2>5. מה הכללים אומרים</h2>
+<ul>
+<li>טענה בלי מקור לא נכנסת לקטלוג.</li>
+<li>פריט עולה לאתר רק אם אישרתם אותו, הזכויות שלו ידועות, והוא לא רגיש.</li>
+<li>אדם חי מוזכר רק עם הסכמה. שם של נפגע מופיע רק אם פורסם בפומבי במקור, ורק אחרי אישורכם לכל שם.</li>
+<li>חומר שנגזר מיצירה של מחבר מתפרסם בציבור רק אחרי אישור המחבר.</li>
+</ul>
+<p><a href="../archive/index.html?mode=site">חזרה לאתר הארכיון</a> · <a href="../time-hall/index.html">אולם הזמן</a></p>
 </main>
+<script type="application/json" id="catalog">{"catalog_version": "0.1", "demo": true, "note_he": "קטלוג הדגמה בלבד. כל הפריטים, הטענות והמקורות בדויים ואינם מתארים את הר ברכה במציאות.", "items": [{"id": "HB-DEMO-0001", "type": "photo", "title_he": "פריט הדגמה: תצלום של מבנה ציבור (בדוי)", "description_he": "תצלום לדוגמה שנועד להדגים את שדות הקטלוג.", "date": {"value": "199X", "precision": "decade", "basis": "estimate"}, "places": ["מקום הדגמה א"], "people": [], "claims": [{"text_he": "[טענת הדגמה] התצלום צולם בעשור המוקדם של היישוב.", "type": "estimate", "sources": ["SRC-DEMO-01"]}], "rights": {"status": "unknown", "holder": null}, "sensitivity": "community", "publish_status": "draft", "is_demo": true}, {"id": "HB-DEMO-0002", "type": "document", "title_he": "פריט הדגמה: פרוטוקול ישיבה (בדוי)", "description_he": "מסמך לדוגמה עם טענה עובדתית ומקור.", "date": {"value": "199X-0X", "precision": "month", "basis": "source"}, "places": [], "people": [], "claims": [{"text_he": "[טענת הדגמה] בישיבה הוחלט על הקמת מבנה ציבור.", "type": "fact", "sources": ["SRC-DEMO-02"]}, {"text_he": "[טענת הדגמה] ההחלטה נבעה מגידול באוכלוסייה.", "type": "interpretation", "sources": ["SRC-DEMO-02"]}], "rights": {"status": "permission_granted", "holder": "גורם הדגמה"}, "sensitivity": "public", "publish_status": "ready_for_review", "is_demo": true}, {"id": "HB-DEMO-0003", "type": "testimony", "title_he": "פריט הדגמה: עדות בעל־פה של תושב (בדוי)", "description_he": "עדות לדוגמה של אדם חי ללא הסכמה מתועדת, ולכן היא מסווגת פרטית.", "date": {"value": "unknown", "precision": "unknown", "basis": "estimate"}, "places": ["מקום הדגמה ב"], "people": [{"name": "תושב הדגמה", "living": true, "consent": "none"}], "claims": [{"text_he": "[טענת הדגמה] לפי העדות, המשפחות הראשונות הגיעו בחורף.", "type": "testimony", "sources": ["SRC-DEMO-03"]}, {"text_he": "[טענת הדגמה] קיימת מחלוקת לגבי עונת ההגעה.", "type": "dispute", "sources": ["SRC-DEMO-03", "SRC-DEMO-02"]}], "rights": {"status": "unknown", "holder": null}, "sensitivity": "private", "publish_status": "draft", "is_demo": true}, {"id": "HB-DEMO-0004", "type": "map", "title_he": "פריט הדגמה: מפה עם מידע רגיש (בדוי)", "description_he": "פריט לדוגמה שמסומן רגיש ביטחונית ולכן נשאר טיוטה פנימית.", "date": {"value": "unknown", "precision": "unknown", "basis": "estimate"}, "places": [], "people": [], "claims": [], "rights": {"status": "unknown", "holder": null}, "sensitivity": "security", "publish_status": "draft", "is_demo": true}], "sources": [{"id": "SRC-DEMO-01", "kind": "estimate_by_cataloguer", "citation_he": "הערכת מקטלג (הדגמה)", "is_demo": true}, {"id": "SRC-DEMO-02", "kind": "document", "citation_he": "מסמך הדגמה, ארכיון הדגמה", "is_demo": true}, {"id": "SRC-DEMO-03", "kind": "oral_testimony", "citation_he": "ראיון הדגמה", "is_demo": true}]}</script>
+<script>
+const D = JSON.parse(document.getElementById('catalog').textContent);
+const TYPES = {photo:'תצלום',document:'מסמך',testimony:'עדות',map:'מפה',video:'סרטון',audio:'הקלטת שמע'};
+const CLAIM = {fact:'עובדה',testimony:'עדות',estimate:'הערכה',interpretation:'פרשנות',dispute:'מחלוקת'};
+const RIGHTS = {unknown:'לא ידוע',owned:'בבעלות',licensed:'ברישיון',public_domain:'נחלת הכלל',permission_granted:'ברשות'};
+const SENS = {public:'ציבורי',community:'קהילתי',private:'פרטי',restricted:'מוגבל',security:'ביטחוני'};
+const FIELDS = [
+ ['id','מזהה ייחודי','HB-…'],['type','סוג הפריט',Object.values(TYPES).join(' · ')],['title_he','כותרת בעברית','טקסט'],
+ ['description_he','תיאור','טקסט'],['date','תאריך: ערך, דיוק (יום/שנה/עשור) ובסיס (למשל EXIF, תיקייה, הערכה)','תאריך או "unknown"'],
+ ['places','מקומות (בלי קואורדינטות)','רשימה'],['people','אנשים. לכל אחד: חי/לא, הסכמה, ושם רק באישור','רשימה'],
+ ['claims','טענות. לכל אחת סוג ולפחות מקור אחד',Object.values(CLAIM).join(' · ')],
+ ['rights','זכויות: סטטוס ובעלים',Object.values(RIGHTS).join(' · ')],
+ ['sensitivity','רגישות',Object.values(SENS).join(' · ')],
+ ['publish_status','סטטוס פרסום','טיוטה, מאושר, נדחה'],['is_demo','סימון הדגמה','כן/לא']];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur = 'all';
+function chips(){
+  const present = [...new Set(D.items.map(i => i.type))];
+  const all = ['all', ...Object.keys(TYPES)];
+  document.getElementById('types').innerHTML = all.map(t => {
+    const n = t === 'all' ? D.items.length : D.items.filter(i => i.type === t).length;
+    return `<button aria-pressed="${cur===t}" data-t="${t}">${t==='all'?'הכל':TYPES[t]} (${n})</button>`;}).join('');
+}
+function items(){
+  const list = D.items.filter(i => cur === 'all' || i.type === cur);
+  document.getElementById('items').innerHTML = list.map(i => `<article class="card">
+    <span class="tag">${TYPES[i.type]||esc(i.type)}</span><span class="tag">${SENS[i.sensitivity]||''}</span><span class="tag">הדגמה</span>
+    <h3>${esc(i.title_he)}</h3><p>${esc(i.description_he)}</p>
+    <p>תאריך: ${esc(i.date?.value)} (${esc(i.date?.precision)}, ${esc(i.date?.basis)})<br>זכויות: ${RIGHTS[i.rights?.status]||''}<br>מקומות: ${esc((i.places||[]).join(', ')||'—')}</p>
+    <details><summary>טענות (${(i.claims||[]).length})</summary>${(i.claims||[]).map(c => `<p>${esc(c.text_he)}<br><span class="tag">${CLAIM[c.type]||esc(c.type)}</span> מקורות: ${esc((c.sources||[]).join(', '))}</p>`).join('')}</details>
+  </article>`).join('') || '<p>אין פריטים מהסוג הזה בהדגמה.</p>';
+}
+document.getElementById('types').addEventListener('click', e => { const t = e.target.closest('button')?.dataset.t; if (t) { cur = t; chips(); items(); } });
+document.querySelector('#fields tbody').innerHTML = FIELDS.map(f => `<tr><td><code>${f[0]}</code></td><td>${f[1]}</td><td>${f[2]}</td></tr>`).join('');
+document.getElementById('sources').innerHTML = D.sources.map(s => `<details><summary>${esc(s.id)}</summary>${esc(s.citation_he)}</details>`).join('');
+chips(); items();
+</script>
 </body>
 </html>
