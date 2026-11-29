@@ -1,5 +1,101 @@
-<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>הר ברכה – תצוגה מקדימה</title>
-<style>body{font-family:system-ui;background:#111;color:#eee;padding:24px;line-height:1.8}a{display:block;color:#f5c26b;font-size:1.3em;margin:12px 0}</style>
-<h1>הר ברכה – אב־טיפוס (תוכן הדגמה)</h1>
-<a href="cinema/">הסרט</a><a href="archive/">אתר הארכיון (אתר / למידה / סרט)</a><a href="time-hall/">אולם הזמן</a><a href="catalog/">הקטלוג</a><a href="add-image/">הוספת תמונה (מוק)</a><a href="scene-zero/">סצנה אפס</a>
-<p>אין כאן תוכן היסטורי אמיתי.</p></html>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141619">
+  <title>ארכיון הר ברכה</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">דילוג לתוכן</a>
+  <header class="site-header">
+    <nav class="container site-header-inner" aria-label="ניווט ראשי">
+      <a class="wordmark" href="index.html">ארכיון הר ברכה</a>
+      <a href="gallery/index.html">לגלריית הארכיון</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="home-scene" aria-labelledby="home-title">
+      <div class="scene-backdrop" aria-hidden="true">
+        <div class="scene-layer scene-sky" data-depth="-160"></div>
+        <div class="scene-layer scene-ridge" data-depth="-75"></div>
+        <div class="scene-layer scene-foreground" data-depth="35"></div>
+        <canvas class="scene-dust"></canvas>
+      </div>
+      <div class="container home-scene-inner">
+        <div class="scene-intro">
+          <p class="eyebrow">המחשה</p>
+          <h1 id="home-title">[שבעה זמנים בהר]</h1>
+          <nav class="mode-doors" aria-label="מצבי צפייה">
+            <a data-mode="site" href="#eras">אתר</a>
+            <a data-mode="learn" href="learn/">למידה</a>
+            <a data-mode="film" href="film/">סרט</a>
+          </nav>
+        </div>
+        <div class="tilt-control">
+          <button class="tilt-button" type="button" hidden>הפעלת תנועה בהטיית המכשיר</button>
+          <p class="tilt-status" role="status"></p>
+        </div>
+        <nav class="era-index" id="eras" tabindex="-1" aria-labelledby="eras-heading">
+          <h2 id="eras-heading">שבעת הזמנים</h2>
+          <ul class="era-list">
+          <li data-era="c1">
+            <a href="era/c1/">
+              <bdi class="eyebrow">רקע</bdi>
+              <span class="era-title">[הר גריזים, הר הברכה]</span>
+            </a>
+          </li>
+          <li data-era="c2">
+            <a href="era/c2/">
+              <bdi class="eyebrow">1982–1987</bdi>
+              <span class="era-title">[מהיאחזות נח&quot;ל ליישוב]</span>
+            </a>
+          </li>
+          <li data-era="c3">
+            <a href="era/c3/">
+              <bdi class="eyebrow">1988–1993</bdi>
+              <span class="era-title">[גרעין שני ורב ליישוב]</span>
+            </a>
+          </li>
+          <li data-era="c4">
+            <a href="era/c4/">
+              <bdi class="eyebrow">1993–2001</bdi>
+              <span class="era-title">[ממקום עומד לישיבה]</span>
+            </a>
+          </li>
+          <li data-era="c5">
+            <a href="era/c5/">
+              <bdi class="eyebrow">הבראה</bdi>
+              <span class="era-title">[יציאה לחירות כלכלית]</span>
+            </a>
+          </li>
+          <li data-era="c6">
+            <a href="era/c6/">
+              <bdi class="eyebrow">2001 ואילך</bdi>
+              <span class="era-title">[הר ברכה כסטארט־אפ]</span>
+            </a>
+          </li>
+          <li data-era="c7">
+            <a href="era/c7/">
+              <bdi class="eyebrow">היום</bdi>
+              <span class="era-title">[כאן בונים]</span>
+            </a>
+          </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav class="container footer-nav" aria-label="מידע על הארכיון">
+      <a href="about/method/index.html">איך הארכיון נבנה</a>
+      <a href="sources/index.html">מקורות</a>
+      <a href="glossary/index.html">מילון מונחים</a>
+      <a href="credits/index.html">קרדיטים ורישיונות</a>
+    </nav>
+    <div class="container">צוות בניית האתר: אלעד חרלפ</div>
+  </footer>
+</body>
+</html>
