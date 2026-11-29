@@ -900,3 +900,79 @@ function setupFilm(film) {
     revealHud,
   };
 }
+
+// ---------- הארכיון כדלת ראשית: כניסה לסרט, חיפוש סיפורים, הכנת טקסט להוספה ----------
+if (document.querySelector(".archive-hero")) {
+  const params = new URLSearchParams(location.search);
+  if (params.get("mode") === "film" || params.get("mode") === "learn") {
+    const target = new URL(`${params.get("mode")}/`, location.href);
+    if (/^c[1-7]$/.test(params.get("era") || "")) target.searchParams.set("era", params.get("era"));
+    target.searchParams.set("mode", params.get("mode"));
+    location.replace(target.href);
+  }
+}
+
+const storySearch = document.querySelector("[data-story-search]");
+if (storySearch) {
+  const cards = Array.from(document.querySelectorAll("[data-story-cards] .story-card"));
+  const status = document.querySelector("[data-story-status]");
+  const empty = document.querySelector("[data-story-empty]");
+  const randomButton = storySearch.querySelector("[data-random]");
+  const query = storySearch.elements.q;
+  const eraSelect = storySearch.elements.era;
+  const fold = text => text.normalize("NFKD").replace(/[\u0591-\u05c7]/g, "").toLowerCase();
+  const haystack = cards.map(card => fold(`${card.textContent} ${card.dataset.body || ""}`));
+  const initial = new URLSearchParams(location.search);
+  query.value = initial.get("q") || "";
+  if (/^c[1-7]$/.test(initial.get("era") || "")) eraSelect.value = initial.get("era");
+
+  function update() {
+    const terms = fold(query.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    cards.forEach((card, index) => {
+      const match = (!eraSelect.value || card.dataset.era === eraSelect.value)
+        && terms.every(term => haystack[index].includes(term));
+      card.hidden = !match;
+      if (match) shown += 1;
+    });
+    if (status) status.textContent = shown === 0 ? "" : shown === 1 ? "נמצא סיפור אחד" : `נמצאו ${shown} סיפורים`;
+    if (empty) empty.hidden = shown !== 0;
+  }
+
+  storySearch.addEventListener("submit", event => { event.preventDefault(); update(); });
+  query.addEventListener("input", update);
+  eraSelect.addEventListener("change", update);
+  if (randomButton && cards.length) {
+    randomButton.hidden = false;
+    randomButton.addEventListener("click", () => {
+      const pick = cards[Math.floor(Math.random() * cards.length)];
+      location.assign(pick.querySelector("a").href);
+    });
+  }
+  update();
+}
+
+const addForm = document.querySelector("[data-add-form]");
+if (addForm) {
+  addForm.hidden = false;
+  const result = document.querySelector("[data-add-result]");
+  const output = document.querySelector("[data-add-output]");
+  const presetEra = new URLSearchParams(location.search).get("era");
+  if (/^c[1-7]$/.test(presetEra || "")) addForm.elements.era.value = presetEra;
+  addForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const data = new FormData(addForm);
+    const era = addForm.elements.era.selectedOptions[0]?.textContent || "לא ידוע";
+    const lines = [
+      `סיפור: ${data.get("story")}`,
+      `זמן: ${era}`,
+      `שנה: ${data.get("year") || "לא ידועה"}`,
+      `מקור: ${data.get("source") || "לא צוין"}`,
+      "זכויות: מאשר/ת שאני בעל/ת הזכויות או שיש לי אישור",
+      `תמונה: ${data.get("people")}`,
+    ];
+    output.value = lines.join("\n");
+    result.classList.add("is-ready");
+    result.focus();
+  });
+}
