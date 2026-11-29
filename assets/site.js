@@ -1,5 +1,8 @@
 "use strict";
 
+const filmRoot = document.querySelector("[data-film]");
+if (filmRoot) setupFilm(filmRoot);
+
 const scene = document.querySelector(".home-scene");
 if (scene) setupScene(scene);
 
@@ -285,7 +288,7 @@ function isEra(value) {
   return /^c[1-7]$/.test(value);
 }
 
-if (archiveMode) {
+if (archiveMode && !filmRoot) {
   const url = new URL(location.href);
   const queryEra = url.searchParams.get("era");
   let era = archiveMode === "site" ? document.body.dataset.era : queryEra;
@@ -440,4 +443,435 @@ function createAmbience(eraIndex) {
     tone.start();
   }
   return {context, master};
+}
+
+
+function setupFilm(film) {
+  const root = document.documentElement;
+  const hall = film.querySelector("[data-hall]");
+  const enterButton = film.querySelector(".enter-button");
+  const enterHint = film.querySelector(".enter-hint");
+  const scenes = Array.from(film.querySelectorAll(".scene"));
+  const eras = scenes.filter(scene => scene.dataset.era);
+  const track = document.querySelector(".reel-track");
+  const hereLine = film.querySelector("[data-here-line]");
+  const panelHere = document.querySelector(".era-index [data-here]");
+  const rail = film.querySelector(".film-rail");
+  const cue = film.querySelector(".film-cue");
+  const soundButton = film.querySelector("[data-sound]");
+  const playButton = film.querySelector("[data-play]");
+  const replayButton = document.querySelector("[data-replay]");
+  const closePanel = document.querySelector("[data-panel-close]");
+  const pageLink = document.querySelector("[data-page-link]");
+  const dust = film.querySelector(".scene-dust");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const query = new URLSearchParams(location.search);
+  const modeLabels = {site: "אתר", learn: "למידה", film: "סרט"};
+  const prefix = new URL(".", document.currentScript.src).href.replace(/assets\/?$/, "");
+  const params = {era: query.get("era"), mode: query.get("mode") || document.querySelector("[data-archive-mode]")?.dataset.archiveMode || "film"};
+  let entered = false;
+  let entering = false;
+  let index = 0;
+  let mode = ["site", "learn", "film"].includes(params.mode) ? params.mode : "film";
+  let soundOn = false;
+  let autoplay = query.has("kiosk");
+  let audio;
+  let pendingScroll = false;
+  let cueTimer;
+  let playTimer;
+  let cameraX = 0, cameraY = 0, targetX = 0, targetY = 0;
+  let frameId = 0;
+  const orientation = window.DeviceOrientationEvent;
+  const needsPermission = typeof orientation?.requestPermission === "function";
+
+  root.classList.add("cinema");
+  if (query.has("kiosk") || query.has("still")) document.body.classList.add(query.has("kiosk") ? "kiosk" : "still");
+  if (enterButton) enterButton.hidden = false;
+  if (enterHint) enterHint.hidden = false;
+  if (soundButton) soundButton.hidden = false;
+  if (playButton) playButton.hidden = false;
+  if (replayButton) replayButton.hidden = false;
+  if (closePanel) closePanel.hidden = false;
+  if (rail) {
+    rail.hidden = false;
+    rail.replaceChildren(...eras.map((scene, sceneIndex) => {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = scene.querySelector("h2")?.textContent || scene.dataset.era;
+      button.addEventListener("click", () => { if (!entered) enter({then: () => go(sceneIndex, true)}); else go(sceneIndex, true); });
+      item.append(button);
+      return item;
+    }));
+  }
+
+  function wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, reduced.matches ? 40 : ms));
+  }
+
+  function sceneTitle(scene) {
+    return scene?.querySelector("h2")?.textContent?.trim() || "תחילת הסרט";
+  }
+
+  function setMode(next, {scrollIntoView} = {}) {
+    mode = next;
+    document.body.dataset.mode = mode;
+    for (const link of film.querySelectorAll(".mode-doors [data-mode]")) {
+      link.setAttribute("aria-current", link.dataset.mode === mode ? "page" : "false");
+    }
+    if (closePanel) closePanel.hidden = mode !== "site";
+    if (pageLink) pageLink.hidden = mode !== "site";
+    updateHere();
+    syncUrl();
+    if (mode === "site" && scrollIntoView) document.getElementById("eras")?.focus({preventScroll: true});
+  }
+
+  function updateHere() {
+    const scene = scenes[index];
+    const era = scene?.dataset.era || "c1";
+    if (pageLink) pageLink.href = `${prefix}era/${era}/`;
+    for (const link of film.querySelectorAll(".mode-doors [data-mode]")) {
+      const next = link.dataset.mode;
+      const url = new URL(next === "site" ? `${prefix}index.html` : `${prefix}${next}/`, document.baseURI);
+      url.searchParams.set("era", era);
+      url.searchParams.set("mode", next);
+      if (next === "site") url.hash = "eras";
+      link.href = url;
+    }
+    const eraLabel = scene && !scene.dataset.end ? sceneTitle(scene) : "סיום ההמחשה";
+    const text = `אתם כאן: ${modeLabels[mode]} › ${eraLabel}`;
+    if (hereLine) hereLine.textContent = text;
+    if (panelHere) panelHere.innerHTML = `אתם כאן: <bdi>${eraLabel}</bdi>`;
+    rail?.querySelectorAll("button").forEach((button, sceneIndex) => {
+      button.setAttribute("aria-current", sceneIndex === index ? "true" : "false");
+    });
+    document.querySelectorAll(".era-index [data-era-go]").forEach(link => {
+      const current = link.dataset.eraGo === scene?.dataset.era;
+      link.closest("li")?.toggleAttribute("aria-current", current);
+      if (current) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function syncUrl() {
+    const url = new URL(location.href);
+    const scene = scenes[index];
+    if (scene?.dataset.era) url.searchParams.set("era", scene.dataset.era);
+    else url.searchParams.delete("era");
+    url.searchParams.set("mode", mode);
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+    if (scene?.dataset.era) document.body.dataset.era = scene.dataset.era;
+  }
+
+  function slotOf(sceneIndex) {
+    const max = Math.max(1, track.scrollHeight - innerHeight);
+    const slots = Math.max(1, scenes.length);
+    return (sceneIndex / Math.max(1, slots - 1)) * max;
+  }
+
+  function applyProgress() {
+    if (!entered || !track) return;
+    const max = Math.max(1, track.scrollHeight - innerHeight);
+    const progress = Math.max(0, Math.min(1, scrollY / max));
+    const raw = progress * (scenes.length - 1);
+    const next = Math.round(raw);
+    const local = raw - Math.floor(raw);
+    if (next !== index) show(next, {fromScroll: true});
+    const scene = scenes[index];
+    if (!scene) return;
+    const grow = 0.15 + 0.85 * (next === index ? (next === scenes.length - 1 ? 1 : local || 1) : 1);
+    scene.style.setProperty("--grow", String(grow));
+    const sunX = 18 + 64 * (index + (local || 0)) / Math.max(1, scenes.length - 1);
+    const sunY = 18 + 22 * Math.sin((index + (local || 0)) * 0.7);
+    scene.style.setProperty("--sun-x", sunX.toFixed(1));
+    scene.style.setProperty("--sun-y", sunY.toFixed(1));
+  }
+
+  function show(next, {fromScroll} = {}) {
+    next = Math.max(0, Math.min(scenes.length - 1, next));
+    const previous = scenes[index];
+    const scene = scenes[next];
+    if (scene === previous && scene.classList.contains("is-current")) {
+      index = next;
+      return;
+    }
+    scenes.forEach(node => {
+      node.classList.remove("is-current", "is-leaving", "is-settled");
+    });
+    if (previous && previous !== scene) previous.classList.add("is-leaving");
+    scene.classList.add("is-current");
+    index = next;
+    if (scene.dataset.era) film.style.setProperty("--accent", `var(--era-${scene.dataset.era})`);
+    requestAnimationFrame(() => {
+      scene.classList.add("is-settled");
+    });
+    if (!fromScroll && entered && track) {
+      pendingScroll = true;
+      scrollTo({top: slotOf(index), behavior: reduced.matches ? "auto" : "smooth"});
+      setTimeout(() => { pendingScroll = false; }, 600);
+    }
+    updateHere();
+    syncUrl();
+    if (audio && soundOn) retune(index);
+  }
+
+  function go(next, animate) {
+    show(next, {fromScroll: false});
+    if (!animate) scenes[index]?.classList.add("is-settled");
+  }
+
+  async function enter({then} = {}) {
+    if (entered || entering) {
+      then?.();
+      return;
+    }
+    entering = true;
+    enterButton?.setAttribute("disabled", "true");
+    try {
+      if (needsPermission && orientation.requestPermission) {
+        try {
+          if (await orientation.requestPermission() === "granted") {
+            addEventListener("deviceorientation", onTilt);
+          }
+        } catch { /* ממשיכים בלי ג'ירו */ }
+      }
+      root.classList.add("entered");
+      if (hall && !reduced.matches && !query.has("still")) {
+        hall.classList.add("is-dim");
+        await wait(600);
+        hall.classList.add("is-open", "is-lit");
+        await wait(900);
+        hall.classList.add("is-walk");
+        await wait(1400);
+        hall.classList.add("is-leave");
+        await wait(700);
+      }
+      hall?.classList.add("is-gone");
+      entered = true;
+      if (cue) { cue.hidden = false; cueTimer = setTimeout(() => cue.classList.add("is-gone"), 5000); }
+      let start = eras.findIndex(scene => scene.dataset.era === params.era);
+      if (start < 0) start = 0;
+      go(start, !query.has("still") && !reduced.matches);
+      setMode(mode);
+      if (autoplay) startAutoplay();
+      then?.();
+    } finally {
+      entering = false;
+      enterButton?.removeAttribute("disabled");
+    }
+  }
+
+  function startAutoplay() {
+    autoplay = true;
+    playButton?.setAttribute("aria-pressed", "true");
+    clearInterval(playTimer);
+    playTimer = setInterval(() => {
+      if (!entered || reduced.matches) return;
+      go(index >= scenes.length - 1 ? 0 : index + 1, true);
+    }, 5200);
+  }
+
+  function stopAutoplay() {
+    autoplay = false;
+    playButton?.setAttribute("aria-pressed", "false");
+    clearInterval(playTimer);
+  }
+
+  function retune(eraIndex) {
+    if (!audio) return;
+    const safe = Math.max(0, Math.min(6, eraIndex));
+    audio.filter.frequency.setTargetAtTime([320, 410, 375, 525, 465, 625, 710][safe], audio.context.currentTime, 0.4);
+  }
+
+  async function toggleSound() {
+    if (soundOn) {
+      soundOn = false;
+      if (audio) audio.master.gain.setTargetAtTime(0, audio.context.currentTime, 0.15);
+      soundButton?.setAttribute("aria-pressed", "false");
+      return;
+    }
+    if (reduced.matches) return;
+    const Engine = window.AudioContext || window.webkitAudioContext;
+    if (!Engine) return;
+    try {
+      if (!audio) {
+        const context = new Engine();
+        const master = context.createGain();
+        master.gain.value = 0;
+        master.connect(context.destination);
+        const noise = context.createBuffer(1, context.sampleRate * 2, context.sampleRate);
+        const samples = noise.getChannelData(0);
+        for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+        const wind = context.createBufferSource();
+        wind.buffer = noise;
+        wind.loop = true;
+        const filter = context.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.Q.value = 0.7;
+        wind.connect(filter).connect(master);
+        wind.start();
+        audio = {context, master, filter};
+      }
+      await audio.context.resume();
+      audio.master.gain.setTargetAtTime(0.18, audio.context.currentTime, 0.2);
+      retune(index);
+      soundOn = true;
+      soundButton?.setAttribute("aria-pressed", "true");
+    } catch {
+      soundOn = false;
+    }
+  }
+
+  function onPointer(event) {
+    if (!entered || reduced.matches || event.pointerType === "touch") return;
+    targetX = event.clientX / innerWidth * 2 - 1;
+    targetY = event.clientY / innerHeight * 2 - 1;
+  }
+
+  function onTilt(event) {
+    if (!entered || reduced.matches || event.gamma == null || event.beta == null) return;
+    targetX = Math.max(-1, Math.min(1, event.gamma / 30));
+    targetY = Math.max(-1, Math.min(1, (event.beta - 45) / 40));
+  }
+
+  function tick(time) {
+    cameraX += (targetX - cameraX) * 0.08;
+    cameraY += (targetY - cameraY) * 0.08;
+    const world = scenes[index]?.querySelector(".world");
+    if (world && entered && !reduced.matches) {
+      world.style.setProperty("--rx", `${(-cameraY * 3).toFixed(2)}deg`);
+      world.style.setProperty("--ry", `${(cameraX * 4).toFixed(2)}deg`);
+      world.style.setProperty("--dolly", (1 + Math.max(0, cameraY) * 0.02).toFixed(3));
+    }
+    if (dust && entered) drawDust(dust, time, cameraX, cameraY);
+    frameId = requestAnimationFrame(tick);
+  }
+
+  function drawDust(canvas, time, x, y) {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const w = canvas.width = canvas.clientWidth;
+    const h = canvas.height = canvas.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+    if (reduced.matches) return;
+    const count = w < 700 ? 28 : 48;
+    for (let i = 0; i < count; i++) {
+      const depth = (i * 23 % 73) / 73;
+      const px = ((i * 37 % 67) / 33 - 1 + x * depth * 0.08 + time / 24000) * 0.5 + 0.5;
+      const py = ((i * 53 % 71) / 35 - 1 + y * depth * 0.05 + time / 28000) * 0.5 + 0.5;
+      ctx.fillStyle = `rgb(255 248 230 / ${0.08 + depth * 0.18})`;
+      ctx.beginPath();
+      ctx.arc((px % 1) * w, (py % 1) * h, 0.6 + depth * 1.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  enterButton?.addEventListener("click", () => enter());
+  closePanel?.addEventListener("click", () => setMode("film"));
+  soundButton?.addEventListener("click", toggleSound);
+  playButton?.addEventListener("click", () => autoplay ? stopAutoplay() : startAutoplay());
+  replayButton?.addEventListener("click", () => {
+    stopAutoplay();
+    go(0, true);
+  });
+
+  film.querySelectorAll(".mode-doors [data-mode]").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const next = link.dataset.mode;
+      if (!entered) enter({then: () => setMode(next, {scrollIntoView: true})});
+      else setMode(next, {scrollIntoView: true});
+    });
+  });
+
+  document.querySelectorAll("[data-era-go]").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const era = link.dataset.eraGo;
+      const target = eras.findIndex(scene => scene.dataset.era === era);
+      if (target < 0) return;
+      event.preventDefault();
+      const jump = () => { setMode(mode === "site" ? "site" : mode); go(target, true); };
+      if (!entered) enter({then: jump});
+      else jump();
+    });
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target.closest("input, textarea, select, [contenteditable]")) return;
+    if ((event.key === " " || event.key === "Enter") && event.target.closest("button, a, [role='button']")) return;
+    if (!entered) {
+      if (event.key === "Enter" || event.key === " " || event.key === "ArrowLeft" || event.key === "PageDown") {
+        event.preventDefault();
+        enter();
+      }
+      return;
+    }
+    if (event.key === "m" || event.key === "M" || event.code === "KeyM") {
+      event.preventDefault();
+      toggleSound();
+      return;
+    }
+    const nextKey = event.key === "ArrowLeft" || event.key === "PageDown" || event.key === " ";
+    const prevKey = event.key === "ArrowRight" || event.key === "PageUp";
+    if (nextKey) { event.preventDefault(); go(index + 1, true); stopAutoplay(); }
+    if (prevKey) { event.preventDefault(); go(index - 1, true); stopAutoplay(); }
+    if (event.key === "Home") { event.preventDefault(); go(0, true); }
+    if (event.key === "End") { event.preventDefault(); go(scenes.length - 1, true); }
+  });
+
+  let touchX = 0, touchY = 0;
+  film.addEventListener("touchstart", event => {
+    touchX = event.changedTouches[0].clientX;
+    touchY = event.changedTouches[0].clientY;
+  }, {passive: true});
+  film.addEventListener("touchend", event => {
+    const dx = event.changedTouches[0].clientX - touchX;
+    const dy = event.changedTouches[0].clientY - touchY;
+    if (!entered) {
+      if (Math.abs(dy) > 40 || Math.abs(dx) > 40) enter();
+      return;
+    }
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      // ב-RTL החלקה לכיוון ההתחלה (ימין) היא קדימה
+      if (dx > 0) go(index + 1, true);
+      else go(index - 1, true);
+      stopAutoplay();
+    }
+  }, {passive: true});
+
+  addEventListener("wheel", event => {
+    if (!entered && Math.abs(event.deltaY) > 8) {
+      event.preventDefault();
+      enter();
+    }
+  }, {passive: false});
+
+  addEventListener("scroll", () => {
+    if (!entered || pendingScroll) return;
+    applyProgress();
+    stopAutoplay();
+  }, {passive: true});
+
+  addEventListener("pointermove", onPointer);
+  if (orientation && !needsPermission) addEventListener("deviceorientation", onTilt);
+  addEventListener("pagehide", () => { if (audio) audio.master.gain.value = 0; });
+  reduced.addEventListener("change", () => { if (reduced.matches) { stopAutoplay(); if (soundOn) toggleSound(); } });
+  frameId = requestAnimationFrame(tick);
+
+  if (location.hash === "#eras") mode = "site";
+  setMode(mode);
+  const shouldAutoEnter = query.has("still") || query.has("kiosk") || query.has("entered") || Boolean(params.era) || location.hash === "#eras";
+  if (shouldAutoEnter) enter({then: () => { if (location.hash === "#eras") setMode("site", {scrollIntoView: true}); }});
+  else scenes[0]?.classList.add("is-current", "is-settled");
+
+  window.__film = {
+    enter: () => enter(),
+    go,
+    get index() { return index; },
+    get entered() { return entered; },
+    get mode() { return mode; },
+  };
 }
