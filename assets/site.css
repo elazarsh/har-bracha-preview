@@ -583,7 +583,7 @@ h2 { font-size: clamp(2.1rem, 5vi, 3.6rem); line-height: 1.12; }
   transform: scale(1, min(1, max(0, calc(var(--grow, 1) * (var(--n) + 1) - var(--i)))));
 }
 
-.layer-houses .motif { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 14 11; opacity: 0.85; }
+.layer-houses .motif { display: none; }
 .layer-houses .big rect, .layer-houses .big polygon { fill: #1d1714; stroke: var(--accent); stroke-width: 1.5; }
 .layer-houses .layer-bar { opacity: 0.85; }
 
@@ -1370,14 +1370,14 @@ html.cinema.entered .film-title { opacity: 0; pointer-events: none; visibility: 
 .cinema.hud-on .film-strip,
 .cinema .film-strip:focus-within { opacity: 1; pointer-events: auto; }
 .cinema .film-here {
-  position: static;
-  inset: auto;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   margin: 0 !important;
   padding: 0;
-  background: none;
-  font-size: 0.78rem;
-  color: #f2d9a6;
-  max-inline-size: none;
+  border: 0;
 }
 .cinema .film-rail {
   position: static;
@@ -1454,12 +1454,12 @@ html.cinema.entered .film-title { opacity: 0; pointer-events: none; visibility: 
     inset-block-end: 1.1rem;
   }
   .cinema .hall.is-watching .hall-screen {
-    top: 50%;
+    top: 2.5rem;
     inline-size: 100vw;
     width: 100vw;
-    height: min(78svh, calc(100vw * 1.35));
+    height: calc(100svh - 5rem);
     aspect-ratio: auto;
-    transform: translate3d(-50%, -50%, 0);
+    transform: translate3d(-50%, 0, 0);
     box-shadow: 0 0 0 8px #1a100c, 0 0 0 100vmax #050407;
   }
   .cinema .scene-copy {
