@@ -1573,6 +1573,54 @@ html:not(.cinema) .hall:has(.reel) .hall-lights { display: none; }
 
 .cinema .hall.is-watching .hall-door { opacity: 0; pointer-events: none; visibility: hidden; }
 
+/* ---------- תמונות ארכיון לסצנות (סבב 4). מופיעות רק כשיש קובץ חי ומאושר; אחרת אין אלמנט בכלל ---------- */
+.has-photo-bg .layer-sky { background: transparent; }
+.scene-photo-bg { position: absolute; inset: 0; z-index: 0; }
+.scene-photo-bg img {
+  inline-size: 100%; block-size: 100%; object-fit: cover;
+  filter: sepia(calc(var(--era-grade, 0.5) * 0.7)) brightness(0.62);
+}
+.scene-photo-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 70%), transparent 55%);
+}
+.scene-photo-strip {
+  display: flex; gap: 0.6rem; margin: 0.8rem 0 0; padding: 0; list-style: none;
+  overflow-x: auto; scroll-snap-type: x proximity; pointer-events: auto;
+}
+.scene-photo-strip li { flex: 0 0 auto; scroll-snap-align: start; }
+.scene-photo { margin: 0; max-inline-size: 11rem; }
+.scene-photo img {
+  display: block; inline-size: 100%; block-size: 7rem; object-fit: cover;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.scene-photo figcaption, .scene-photo-credit {
+  margin-block-start: 0.2rem; font-size: 0.75rem; color: #efe6d2; text-shadow: 0 1px 8px #000;
+}
+.cinema .scene-photo-strip { display: none; }
+html.cinema body[data-mode="learn"] .scene.is-current .scene-photo-strip,
+html.cinema.is-paused .scene.is-current .scene-photo-strip { display: flex; }
+@media (max-width: 700px), (orientation: portrait) {
+  .scene-photo { max-inline-size: 8.5rem; }
+  .scene-photo img { block-size: 5.5rem; }
+}
+
+/* לוח זמנים קצר במקום בלוק צפוף של מספרים (סבב 4) */
+.story-timeline {
+  counter-reset: step; list-style: none; margin: 0.6rem 0 0.2rem; padding: 0;
+  border-inline-start: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.story-timeline li {
+  counter-increment: step; position: relative; margin: 0; padding-block: 0.15rem 0.55rem; padding-inline: 1.9rem 0.4rem; line-height: 1.5;
+}
+.story-timeline li::before {
+  content: counter(step); position: absolute; inset-inline-start: -1.05rem; inset-block-start: 0.2rem;
+  inline-size: 1.4rem; block-size: 1.4rem; display: grid; place-items: center; border-radius: 50%;
+  background: var(--accent); color: #1b120b; font-size: 0.8rem; font-weight: 700;
+}
+.story-timeline li:last-child { padding-block-end: 0.15rem; }
+@media (max-width: 700px) { .story-timeline li { padding-inline: 1.7rem 0.2rem; font-size: 0.97rem; } }
+
 [data-era="c1"] { --era-grade: 1.0; }
 [data-era="c2"] { --era-grade: 0.85; }
 [data-era="c3"] { --era-grade: 0.7; }
