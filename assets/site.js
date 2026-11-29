@@ -457,7 +457,6 @@ function setupFilm(film) {
   const hereLine = film.querySelector("[data-here-line]");
   const panelHere = document.querySelector(".era-index [data-here]");
   const rail = film.querySelector(".film-rail");
-  const cue = film.querySelector(".film-cue");
   const soundButton = film.querySelector("[data-sound]");
   const playButton = film.querySelector("[data-play]");
   const replayButton = document.querySelector("[data-replay]");
@@ -468,7 +467,11 @@ function setupFilm(film) {
   const query = new URLSearchParams(location.search);
   const modeLabels = {site: "אתר", learn: "למידה", film: "סרט"};
   const prefix = new URL(".", document.currentScript.src).href.replace(/assets\/?$/, "");
-  const params = {era: query.get("era"), mode: query.get("mode") || document.querySelector("[data-archive-mode]")?.dataset.archiveMode || "film"};
+  const pathEra = (location.pathname.match(/\/era\/(c[1-7])(?:\/|$)/) || [])[1];
+  const queryEra = query.get("era");
+  const startEra = (/^c[1-7]$/.test(queryEra || "") ? queryEra : null) || film.dataset.startEra || pathEra;
+  const params = {era: startEra, mode: query.get("mode") || document.querySelector("[data-archive-mode]")?.dataset.archiveMode || (pathEra || film.dataset.startEra ? "film" : "film")};
+  const deepLink = Boolean(pathEra || film.dataset.startEra);
   let entered = false;
   let entering = false;
   let index = 0;
@@ -539,7 +542,7 @@ function setupFilm(film) {
       link.href = url;
     }
     const eraLabel = scene && !scene.dataset.end ? sceneTitle(scene) : "סיום ההמחשה";
-    const text = `אתם כאן: ${modeLabels[mode]} › ${eraLabel}`;
+    const text = eraLabel;
     if (hereLine) hereLine.textContent = text;
     if (panelHere) panelHere.innerHTML = `אתם כאן: <bdi>${eraLabel}</bdi>`;
     rail?.querySelectorAll("button").forEach((button, sceneIndex) => {
@@ -636,19 +639,21 @@ function setupFilm(film) {
         } catch { /* ממשיכים בלי ג'ירו */ }
       }
       root.classList.add("entered");
-      if (hall && !reduced.matches && !query.has("still")) {
+      const skipWalk = query.has("still") || reduced.matches;
+      if (hall && !skipWalk) {
         hall.classList.add("is-dim");
-        await wait(600);
+        await wait(deepLink ? 280 : 600);
         hall.classList.add("is-open", "is-lit");
-        await wait(900);
+        await wait(deepLink ? 500 : 900);
         hall.classList.add("is-walk");
-        await wait(1400);
-        hall.classList.add("is-leave");
-        await wait(700);
+        await wait(deepLink ? 700 : 1400);
+        hall.classList.add("is-watching");
+        await wait(deepLink ? 200 : 400);
+      } else {
+        hall?.classList.add("is-dim", "is-open", "is-lit", "is-watching");
       }
-      hall?.classList.add("is-gone");
       entered = true;
-      if (cue) { cue.hidden = false; cueTimer = setTimeout(() => cue.classList.add("is-gone"), 5000); }
+      revealHud();
       let start = eras.findIndex(scene => scene.dataset.era === params.era);
       if (start < 0) start = 0;
       go(start, !query.has("still") && !reduced.matches);
@@ -766,6 +771,25 @@ function setupFilm(film) {
     }
   }
 
+  let hudTimer;
+  function revealHud() {
+    if (!entered) return;
+    root.classList.add("hud-on");
+    clearTimeout(hudTimer);
+    hudTimer = setTimeout(() => root.classList.remove("hud-on"), 2600);
+  }
+  function togglePause() {
+    root.classList.toggle("is-paused");
+    if (root.classList.contains("is-paused")) stopAutoplay();
+  }
+  film.addEventListener("pointermove", revealHud);
+  film.addEventListener("touchstart", revealHud, {passive: true});
+  hall?.querySelector(".screen-face")?.addEventListener("click", event => {
+    if (!entered || event.target.closest("a, button, .film-bar, .film-strip")) return;
+    togglePause();
+    revealHud();
+  });
+
   enterButton?.addEventListener("click", () => enter());
   closePanel?.addEventListener("click", () => setMode("film"));
   soundButton?.addEventListener("click", toggleSound);
@@ -863,7 +887,7 @@ function setupFilm(film) {
 
   if (location.hash === "#eras") mode = "site";
   setMode(mode);
-  const shouldAutoEnter = query.has("still") || query.has("kiosk") || query.has("entered") || Boolean(params.era) || location.hash === "#eras";
+  const shouldAutoEnter = query.has("still") || query.has("kiosk") || query.has("entered") || Boolean(params.era) || deepLink || location.hash === "#eras";
   if (shouldAutoEnter) enter({then: () => { if (location.hash === "#eras") setMode("site", {scrollIntoView: true}); }});
   else scenes[0]?.classList.add("is-current", "is-settled");
 
@@ -873,5 +897,6 @@ function setupFilm(film) {
     get index() { return index; },
     get entered() { return entered; },
     get mode() { return mode; },
+    revealHud,
   };
 }

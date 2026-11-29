@@ -885,7 +885,7 @@ html.cinema.entered .film-title {
 .cinema .hall.is-leave { opacity: 0; pointer-events: none; }
 .cinema .hall-room { perspective: var(--P); perspective-origin: 50% 45%; }
 .cinema .hall-world { display: block; position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 2.9s cubic-bezier(0.55, 0, 0.3, 1); }
-.cinema .hall.is-walk .hall-world { transform: translateZ(930px) scale(var(--zoom)); }
+.cinema .hall.is-walk .hall-world { transform: translateZ(580px) scale(var(--zoom)); }
 
 .cinema .hall-screen {
   inset: auto;
@@ -1066,7 +1066,7 @@ body[data-mode="site"] .era-index { display: block; animation: panel-in 0.5s var
 @keyframes panel-in { from { opacity: 0; translate: 0 1.2rem; } }
 
 @media (max-width: 700px), (orientation: portrait) {
-  .cinema .hall { --zoom: 2.3; }
+  .cinema .hall { --zoom: 1; }
   .scene-copy { inset-block-start: 6.6rem; inset-inline: 0.75rem; max-inline-size: none; padding: 0.7rem 0.9rem; }
   .scene-copy h2 { font-size: clamp(1.6rem, 8vi, 2.4rem); }
   .scene-narration { display: none; }
@@ -1218,7 +1218,312 @@ html.cinema .film-notice {
   }
   html.cinema .film-tools { inset-block-start: 4.15rem; }
   .cinema .scene-copy { inset-block-start: 7.2rem; }
+.cinema .scene-copy.end-copy,
+.cinema .end-copy a,
+.cinema .end-copy button { pointer-events: auto; }
+
 }
+
+html.cinema .era-archive {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+
+/* ---------- צפייה באולם: המסך נשאר המסך, בלי קפיצה לאתר ---------- */
+.layer-glow {
+  background: radial-gradient(ellipse at calc(var(--sun-x) * 1%) calc(var(--sun-y) * 1%),
+    color-mix(in srgb, #ffe7b0 55%, transparent), transparent 42%);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+.layer-haze {
+  background: linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--sky-low) 35%, transparent) 70%,
+    color-mix(in srgb, #0a0a0c 55%, transparent) 100%);
+  pointer-events: none;
+}
+
+/* הכותרת על התמונה, בלי כרטיס אפור */
+.cinema .scene-copy {
+  inset-block-start: auto;
+  inset-block-end: 14%;
+  inset-inline-start: 5%;
+  inset-inline-end: 8%;
+  max-inline-size: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+  text-shadow: 0 2px 24px #000, 0 0 18px rgb(0 0 0 / 70%);
+  pointer-events: none;
+}
+.cinema .scene-copy .scene-year {
+  font-size: clamp(1rem, 2.6vi, 1.5rem);
+  letter-spacing: 0.12em;
+  color: #f3e6c4;
+}
+.cinema .scene-copy h2 {
+  font-size: clamp(2.2rem, 7.2vi, 5.4rem);
+  line-height: 1.06;
+  font-weight: 700;
+  color: #faf6ee;
+  text-wrap: balance;
+}
+.cinema .scene-topics { display: none; margin-block-start: 0.6rem; }
+html.cinema body[data-mode="learn"] .scene.is-current .scene-topics,
+html.cinema.is-paused .scene.is-current .scene-topics { display: flex; }
+.cinema .scene-item { display: none; }
+html.cinema body[data-mode="learn"] .scene.is-current .scene-item,
+html.cinema.is-paused .scene.is-current .scene-item { display: block; }
+
+/* כתוביות נכנסות ויוצאות עם הסצנה */
+.cinema.entered .scene.is-current:not(.is-settled) .scene-copy {
+  opacity: 0;
+  transform: translateY(1.1rem);
+  filter: blur(6px);
+}
+.cinema.entered .scene.is-current.is-settled .scene-copy {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: opacity 0.8s ease 0.15s, transform 0.8s var(--ease-out) 0.15s, filter 0.8s ease 0.15s;
+}
+.cinema.entered .scene.is-leaving .scene-copy {
+  opacity: 0;
+  transform: translateY(-0.6rem);
+}
+
+/* כיתוב המחשה אחד, דק, בפינה */
+.cinema .film-caption {
+  inset-block-start: auto;
+  inset-block-end: 1.15rem;
+  inset-inline-end: 1.2rem;
+  inset-inline-start: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: rgb(242 217 166 / 0.55);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  z-index: 32;
+}
+.cinema:not(.entered) .film-caption { visibility: hidden; }
+
+/* שורת כלים אחת שנעלמת */
+.cinema .film-bar {
+  inset-block-start: 0.7rem;
+  inset-inline: 0.7rem;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  width: auto;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.cinema.hud-on .film-bar,
+.cinema .film-bar:focus-within { opacity: 1; pointer-events: auto; }
+.cinema .film-bar :is(a, button), .cinema .film-strip :is(a, button) { pointer-events: none; }
+.cinema.hud-on .film-bar :is(a, button), .cinema .film-bar:focus-within :is(a, button),
+.cinema.hud-on .film-strip :is(a, button), .cinema .film-strip:focus-within :is(a, button) { pointer-events: auto; }
+.cinema .film-bar .mode-doors,
+.cinema .film-hud .mode-doors {
+  position: static;
+  inset: auto;
+  display: flex;
+  grid-template-columns: none;
+  gap: 0.2rem;
+  width: auto;
+  inline-size: auto;
+}
+.cinema .film-bar .mode-doors a,
+.cinema .film-tools .tool-button {
+  min-block-size: 2.1rem;
+  padding-inline: 0.65rem;
+  font-size: 0.8rem;
+  background: color-mix(in srgb, #111 70%, transparent);
+  border: 1px solid rgb(183 156 123 / 0.45);
+}
+.cinema .film-tools { position: static; inset: auto; display: flex; gap: 0.2rem; }
+html.cinema.entered .film-title { opacity: 0; pointer-events: none; visibility: hidden; }
+
+/* פס התקדמות בסגנון סרט */
+.cinema .film-strip {
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.35rem 0.8rem 0.55rem;
+  background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.72) 55%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.cinema.hud-on .film-strip,
+.cinema .film-strip:focus-within { opacity: 1; pointer-events: auto; }
+.cinema .film-here {
+  position: static;
+  inset: auto;
+  margin: 0 !important;
+  padding: 0;
+  background: none;
+  font-size: 0.78rem;
+  color: #f2d9a6;
+  max-inline-size: none;
+}
+.cinema .film-rail {
+  position: static;
+  inset: auto;
+  display: flex;
+  gap: 0;
+  padding: 0.2rem 0.4rem;
+  background:
+    repeating-linear-gradient(90deg, #1a1a1a 0 8px, #0c0c0c 8px 14px);
+  border-block: 4px dotted #c4b089;
+  border-inline: 0;
+}
+.cinema .film-rail[hidden] { display: none; }
+.cinema.entered .film-rail { display: flex; }
+.film-rail button {
+  flex: 1;
+  min-inline-size: 1.4rem;
+  inline-size: auto;
+  min-block-size: 1.1rem;
+  padding: 0;
+  border: 0;
+  background: #3d3428;
+  color: transparent;
+  font-size: 0;
+  box-shadow: inset 0 0 0 1px #111;
+}
+.film-rail button[aria-current="true"] { background: var(--accent, #e2bc80); }
+.film-rail button::before { display: none; }
+
+/* אחרי הכניסה נשארים באולם: המסך הוא הבמה, שוליים כהים */
+.cinema .screen-face {
+  overflow: hidden;
+  background: #07080b;
+}
+.cinema .screen-face .reel,
+.cinema .screen-face .scene-dust,
+.cinema .screen-face .film-fx { position: absolute; inset: 0; }
+.cinema .hall.is-watching .hall-rows,
+.cinema .hall.is-watching .hall-ceiling,
+.cinema .hall.is-watching .hall-lights,
+.cinema .hall.is-watching .beam { opacity: 0; pointer-events: none; transition: opacity 0.8s ease; }
+.cinema .hall.is-watching .hall-note { display: none; }
+.cinema .hall.is-watching .hall-room { perspective: none; }
+.cinema .hall.is-watching .hall-world { transform: none; }
+.cinema .hall.is-watching .hall-screen {
+  top: 50%;
+  left: 50%;
+  inline-size: min(96vw, calc((100svh - 3.5rem) * 1.9));
+  aspect-ratio: 1.9 / 1;
+  transform: translate3d(-50%, -50%, 0);
+  box-shadow: 0 0 0 12px #1a100c, 0 0 0 100vmax #050407, 0 40px 90px #000;
+}
+.cinema .hall.is-watching .curtain-a { transform: translateX(58%) scaleX(0.22); opacity: 0.62; }
+.cinema .hall.is-watching .curtain-b { transform: translateX(-58%) scaleX(0.22); opacity: 0.62; }
+.cinema .hall.is-watching .valance { opacity: 0; }
+.cinema.entered .hall { z-index: 8; }
+.cinema.entered .film-hud { z-index: 40; }
+
+/* כניסה בטלפון: וילון גדול יותר ומורם */
+@media (max-width: 700px), (orientation: portrait) {
+  .cinema:not(.entered) .hall-screen,
+  .cinema .hall:not(.is-watching) .hall-screen {
+    top: 36%;
+    inline-size: 100vw;
+    width: 100vw;
+    height: 50svh;
+    aspect-ratio: auto;
+    transform: translate3d(-50%, -50%, 0);
+  }
+  .cinema:not(.entered) .row {
+    top: 54%;
+  }
+  .cinema:not(.entered) .hall-door {
+    inset-block-end: 1.1rem;
+  }
+  .cinema .hall.is-watching .hall-screen {
+    top: 50%;
+    inline-size: 100vw;
+    width: 100vw;
+    height: min(78svh, calc(100vw * 1.35));
+    aspect-ratio: auto;
+    transform: translate3d(-50%, -50%, 0);
+    box-shadow: 0 0 0 8px #1a100c, 0 0 0 100vmax #050407;
+  }
+  .cinema .scene-copy {
+    inset-block-end: 16%;
+    inset-inline: 6%;
+  }
+  .cinema .scene-copy h2 { font-size: clamp(1.8rem, 11vi, 2.8rem); }
+  .cinema .film-bar {
+    inset-block-start: 0.4rem;
+    inset-inline: 0.4rem;
+    gap: 0.2rem;
+  }
+  .cinema .film-bar .mode-doors a,
+  .cinema .film-tools .tool-button {
+    min-block-size: 2rem;
+    padding-inline: 0.45rem;
+    font-size: 0.72rem;
+  }
+  .cinema .film-caption { inset-block-end: 0.5rem; inset-inline-end: 0.6rem; font-size: 0.65rem; }
+  .cinema .film-strip { padding-block-end: 0.4rem; }
+  /* don't force a second tools row */
+  .cinema .film-tools { inset-block-start: auto; }
+  html.cinema .film-notice, html.cinema .film-tools { inset-block-start: auto; }
+  .cinema .scene-copy { inset-block-start: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema.entered .scene-copy { transition-duration: 0.01ms !important; filter: none !important; }
+  .cinema .film-bar, .cinema .film-strip { transition: none; }
+}
+
+.cinema .hall:not(.is-watching) + .film-hud .film-caption { visibility: hidden; }
+
+
+/* בלי JS: הסצנות נשארות קריאות, האולם הדקורטיבי לא מסתיר אותן */
+html:not(.cinema) .hall:has(.reel) .hall-world {
+  display: block;
+  position: relative;
+}
+html:not(.cinema) .hall:has(.reel) .hall-screen {
+  position: relative;
+  inset: auto;
+  inline-size: auto;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  transform: none;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+html:not(.cinema) .hall:has(.reel) .screen-face {
+  position: relative;
+  opacity: 1;
+  background: none;
+}
+html:not(.cinema) .hall:has(.reel) .curtain,
+html:not(.cinema) .hall:has(.reel) .valance,
+html:not(.cinema) .hall:has(.reel) .hall-rows,
+html:not(.cinema) .hall:has(.reel) .hall-ceiling,
+html:not(.cinema) .hall:has(.reel) .beam,
+html:not(.cinema) .hall:has(.reel) .hall-lights { display: none; }
+
+.cinema .hall.is-watching .hall-door { opacity: 0; pointer-events: none; visibility: hidden; }
 
 [data-era="c1"] { --era-grade: 1.0; }
 [data-era="c2"] { --era-grade: 0.85; }
