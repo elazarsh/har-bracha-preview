@@ -587,6 +587,13 @@ h2 { font-size: clamp(2.1rem, 5vi, 3.6rem); line-height: 1.12; }
 .layer-houses .big rect, .layer-houses .big polygon { fill: #1d1714; stroke: var(--accent); stroke-width: 1.5; }
 .layer-houses .layer-bar { opacity: 0.85; }
 
+/* משאירים רצועה פנויה לטקסט. הרכסים עולים עם הבתים באותן קואורדינטות SVG. */
+.cinema :is(.layer-far, .layer-near) { overflow: visible; }
+.cinema .scene-landscape {
+  transform-origin: 0 0;
+  transform: translateY(var(--landscape-lift, 0px)) scaleY(.65);
+}
+
 .scene-frame {
   position: absolute;
   inset-inline: clamp(1rem, 17vi, 20rem);
@@ -1505,6 +1512,8 @@ html.cinema.entered .film-title { opacity: 0; pointer-events: none; visibility: 
     inset-block-end: 16%;
     inset-inline: 6%;
   }
+  /* ב-slice הצר נקודת המוצא של ה-SVG נמוכה יותר על המסך. */
+  .cinema .scene { --landscape-lift: -189px; }
   .cinema .scene-copy h2 { font-size: clamp(1.8rem, 11vi, 2.8rem); }
   .cinema .film-bar {
     inset-block-start: 0.4rem;
